@@ -4,6 +4,7 @@
 build/
 out/
 classes/
+src/main/generated
 
 # eclipse
 
@@ -25,11 +26,9 @@ bin/
 .project
 
 # macos
-
 *.DS_Store
 
 # fabric
-
 run/
 
 # java
