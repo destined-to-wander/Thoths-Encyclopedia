@@ -1,4 +1,12 @@
 accessWidener v1 named
 accessible class net/minecraft/recipe/book/RecipeBookOptions$CategoryOption
 accessible class net/minecraft/block/SculkVeinBlock$SculkVeinGrowChecker
+accessible class net/minecraft/entity/mob/EndermanEntity$PickUpBlockGoal
+accessible class net/minecraft/entity/mob/EndermanEntity$PlaceBlockGoal
+accessible method net/minecraft/entity/effect/StatusEffect <init> (Lnet/minecraft/entity/effect/StatusEffectCategory;I)V
+accessible field net/minecraft/recipe/BrewingRecipeRegistry ITEM_RECIPES Ljava/util/List;
+accessible class net/minecraft/screen/BrewingStandScreenHandler$PotionSlot
 accessible method net/minecraft/screen/CraftingScreenHandler updateResult (Lnet/minecraft/screen/ScreenHandler;Lnet/minecraft/world/World;Lnet/minecraft/entity/player/PlayerEntity;Lnet/minecraft/inventory/RecipeInputInventory;Lnet/minecraft/inventory/CraftingResultInventory;)V
+extendable method net/minecraft/entity/TntEntity explode ()V
+accessible field net/minecraft/entity/TntEntity causingEntity Lnet/minecraft/entity/LivingEntity;
+accessible field net/minecraft/client/render/entity/TntEntityRenderer blockRenderManager Lnet/minecraft/client/render/block/BlockRenderManager;

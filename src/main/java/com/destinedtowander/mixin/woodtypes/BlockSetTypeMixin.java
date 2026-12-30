@@ -20,5 +20,7 @@ public class BlockSetTypeMixin {
     private static void addCustomTypes(CallbackInfo ci) {
         register(ModBlockSetTypes.CINNAMON);
         register(ModBlockSetTypes.LEMON);
+        register(ModBlockSetTypes.AMETHINE);
+        register(ModBlockSetTypes.FROSTBARK);
     }
 }

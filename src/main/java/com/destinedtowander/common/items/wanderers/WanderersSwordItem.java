@@ -1,6 +1,5 @@
-package com.destinedtowander.common.items;
+package com.destinedtowander.common.items.wanderers;
 
-import com.destinedtowander.ThothsEncyclopedia;
 import com.destinedtowander.common.cca.WanderersComponent;
 import com.destinedtowander.common.index.ModComponents;
 import com.destinedtowander.common.index.ModEnchantments;

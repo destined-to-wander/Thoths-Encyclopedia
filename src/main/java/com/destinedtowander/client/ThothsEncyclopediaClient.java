@@ -1,12 +1,16 @@
-package com.destinedtowander;
+package com.destinedtowander.client;
 
 import com.destinedtowander.client.gui.screen.recipebook.RecipeBookGroups;
 import com.destinedtowander.client.particle.LungeAttackParticle;
 import com.destinedtowander.client.particle.ModParticles;
+import com.destinedtowander.client.render.entity.BolaEntityRenderer;
+import com.destinedtowander.client.render.entity.PlayerChargeEntityRenderer;
 import com.destinedtowander.client.render.entity.ScarfTrinketRenderer;
+import com.destinedtowander.client.render.entity.models.BolaEntityModel;
 import com.destinedtowander.client.render.item.HalberdDynamicItemRenderer;
 import com.destinedtowander.client.render.item.WanderersSwordDynamicItemRenderer;
 import com.destinedtowander.common.cca.WanderersComponent;
+import com.destinedtowander.common.index.ModEntities;
 import com.destinedtowander.common.index.ModItems;
 import com.destinedtowander.common.index.ModScreens;
 import dev.emi.trinkets.api.client.TrinketRendererRegistry;
@@ -15,7 +19,10 @@ import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
+import net.minecraft.client.render.entity.model.EntityModelLayer;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.DyeableItem;
 
@@ -23,6 +30,8 @@ import static com.destinedtowander.ThothsEncyclopedia.id;
 
 public class ThothsEncyclopediaClient implements ClientModInitializer {
     public static PlayerEntity renderingPlayer = null;
+
+    public static final EntityModelLayer BOLA = new EntityModelLayer(id("bola"), "bola");
 
     @Override
     public void onInitializeClient() {
@@ -40,6 +49,14 @@ public class ThothsEncyclopediaClient implements ClientModInitializer {
 
         // Recipebook
         RecipeBookGroups.init();
+
+        // Entity Models & Renderers
+        EntityModelLayerRegistry.registerModelLayer(BOLA, BolaEntityModel::getTexturedModelData);
+        EntityRendererRegistry.register(
+            ModEntities.PLAYER_CHARGE,
+            PlayerChargeEntityRenderer::new
+        );
+        EntityRendererRegistry.register(ModEntities.BOLA, BolaEntityRenderer::new);
 
         // Wanderer sword predicates
         ModelPredicateProviderRegistry.register(ModItems.WANDERERS_SWORD, id("blocking"),

@@ -1,26 +1,30 @@
 package com.destinedtowander.mixin.wanderer;
 
 import com.destinedtowander.common.cca.WanderersComponent;
-import com.destinedtowander.common.index.ModEnchantments;
-import com.destinedtowander.common.index.ModItems;
-import com.destinedtowander.common.index.ModSoundEvents;
+import com.destinedtowander.common.index.*;
+import com.destinedtowander.common.items.wanderers.WanderersSwordItem;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.enchantment.EnchantmentHelper;
+import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.EquipmentSlot;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.damage.DamageSource;
-import net.minecraft.entity.damage.DamageSources;
+import net.minecraft.entity.effect.StatusEffectInstance;
 import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.entity.projectile.PersistentProjectileEntity;
+import net.minecraft.item.ItemStack;
 import net.minecraft.server.world.ServerWorld;
 import net.minecraft.sound.SoundCategory;
+import net.minecraft.util.Hand;
 import net.minecraft.util.math.Vec3d;
 import net.minecraft.world.World;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import xyz.amymialee.amarite.registry.AmariteSoundEvents;
 
 @Mixin(PlayerEntity.class)
 public abstract class PlayerEntityMixin extends LivingEntity {
@@ -33,6 +37,13 @@ public abstract class PlayerEntityMixin extends LivingEntity {
     public float airSpeed(float original) {
         if (((PlayerEntity)(Object)this).getEquippedStack(EquipmentSlot.CHEST).isOf(ModItems.WANDERERS_CHESTPLATE)) return original * 1.6F;
         return original;
+    }
+
+    @WrapMethod(method = "handleFallDamage")
+    private boolean increaseSafeFallDistance(float fallDistance, float damageMultiplier, DamageSource damageSource, Operation<Boolean> original) {
+        float fallDistWBoots = fallDistance;
+        if (((PlayerEntity)(Object)this).getEquippedStack(EquipmentSlot.FEET).isOf(ModItems.WANDERERS_BOOTS)) fallDistWBoots -= 5;
+        return original.call(fallDistWBoots, damageMultiplier, damageSource);
     }
 
     @WrapOperation(
@@ -59,10 +70,27 @@ public abstract class PlayerEntityMixin extends LivingEntity {
                     if (world instanceof ServerWorld serverWorld) serverWorld.playSoundFromEntity(null, this,
                         ModSoundEvents.SWORD_PARRY, SoundCategory.HOSTILE, 1.5F, 1.0F + this.getWorld().random.nextFloat() * 0.4F);
 
-                    if (EnchantmentHelper.getLevel(ModEnchantments.FEEDBACK, this.getActiveItem()) > 0 && source.getAttacker() instanceof LivingEntity attacker) {
-                        if (source.getSource() != source.getAttacker()) ;// figure out how to reflect arrows idk
-                        DamageSource feedback = this.getDamageSources().create();
-                        attacker.damage(feedback, base);
+                    if (source.getAttacker() instanceof LivingEntity attacker){
+                        if (EnchantmentHelper.getLevel(ModEnchantments.FEEDBACK, this.getActiveItem()) > 0) {
+                            if (source.getSource() != attacker) {
+                                if (source.getSource() instanceof PersistentProjectileEntity projectile) {
+                                    projectile.setOwner(this);
+                                    projectile.setVelocity(projectile.getVelocity().multiply(-1));
+                                }
+                            } else {
+                                DamageSource feedback = this.getDamageSources().create(ModDamageTypes.FEEDBACK, this);
+                                attacker.damage(feedback, base);
+                            }
+                        }
+
+                        if (EnchantmentHelper.getLevel(ModEnchantments.REND, this.getActiveItem()) > 0) {
+                            if (source.getSource() == attacker) {
+                                StatusEffectInstance rendInstance = attacker.getStatusEffect(ModEffects.REND);
+                                DamageSource rend = this.getDamageSources().create(ModDamageTypes.REND, this);
+                                if (rendInstance != null) attacker.damage(rend, (rendInstance.getAmplifier() + 1) * 4);
+                                attacker.removeStatusEffect(ModEffects.REND);
+                            }
+                        }
                     }
 
                     wanderersComponent.absorbDamage(base);
@@ -103,6 +131,20 @@ public abstract class PlayerEntityMixin extends LivingEntity {
         }
 
         return base;
+    }
 
+    @WrapOperation(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;damage(Lnet/minecraft/entity/damage/DamageSource;F)Z"))
+    private boolean thothpedia$inflictRend(Entity target, DamageSource source, float amount, Operation<Boolean> original, @Local(name = "bl") boolean bl) {
+        PlayerEntity player = ((PlayerEntity)(Object)this);
+        ItemStack itemStack = player.getStackInHand(Hand.MAIN_HAND);
+
+        boolean bl6 = original.call(target, source, amount);
+        if (!player.getWorld().isClient && bl6 && bl && target instanceof LivingEntity entity && itemStack.getItem() instanceof WanderersSwordItem && EnchantmentHelper.getLevel(ModEnchantments.REND, itemStack) > 0) {
+            StatusEffectInstance rendInstance = entity.getStatusEffect(ModEffects.REND);
+            int rendLevel = rendInstance == null ? 0 : (rendInstance.getAmplifier() + 1);
+            entity.addStatusEffect(new StatusEffectInstance(ModEffects.REND, 600, rendLevel, false, false, true));
+        }
+
+        return bl6;
     }
 }

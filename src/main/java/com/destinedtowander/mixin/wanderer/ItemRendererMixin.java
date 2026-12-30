@@ -1,6 +1,6 @@
 package com.destinedtowander.mixin.wanderer;
 
-import com.destinedtowander.ThothsEncyclopediaClient;
+import com.destinedtowander.client.ThothsEncyclopediaClient;
 import com.destinedtowander.common.index.ModItems;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.item.ItemRenderer;

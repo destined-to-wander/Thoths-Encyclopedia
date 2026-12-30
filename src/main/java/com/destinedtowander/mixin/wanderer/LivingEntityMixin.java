@@ -1,9 +1,6 @@
 package com.destinedtowander.mixin.wanderer;
 
-import com.destinedtowander.ThothsEncyclopedia;
-import com.destinedtowander.common.cca.WanderersComponent;
 import com.destinedtowander.common.index.ModComponents;
-import com.llamalad7.mixinextras.sugar.Local;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;

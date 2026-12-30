@@ -1,16 +1,12 @@
 package com.destinedtowander.mixin.wanderer;
 
-import com.destinedtowander.ThothsEncyclopedia;
 import com.destinedtowander.common.cca.WanderersComponent;
-import com.destinedtowander.common.index.ModEnchantments;
 import com.destinedtowander.common.index.ModItems;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.font.TextRenderer;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.render.RenderLayer;
-import net.minecraft.enchantment.EnchantmentHelper;
 import net.minecraft.item.ItemStack;
-import net.minecraft.util.math.Vec3i;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;

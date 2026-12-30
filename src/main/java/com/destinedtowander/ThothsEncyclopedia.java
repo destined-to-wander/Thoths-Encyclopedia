@@ -3,6 +3,7 @@ package com.destinedtowander;
 import com.destinedtowander.client.particle.ModParticles;
 import com.destinedtowander.common.index.ModScreenHandlers;
 import com.destinedtowander.common.index.*;
+import com.destinedtowander.common.items.hunter.BolaEffectManager;
 import net.fabricmc.api.ModInitializer;
 
 import net.fabricmc.fabric.api.biome.v1.BiomeModification;
@@ -35,6 +36,7 @@ public class ThothsEncyclopedia implements ModInitializer {
 		ModRecipeTypes.register();
 		ModRecipeSerializers.register();
 		ModScreenHandlers.register();
+		ModEffects.register();
 		ModEnchantments.register();
 		ModBlocks.register();
 		ModBlockEntities.register();
@@ -42,5 +44,8 @@ public class ThothsEncyclopedia implements ModInitializer {
 		ModItemGroup.register();
 		ModTrades.register();
 		ModParticles.register();
+
+		BolaEffectManager.register();
+		BolaEffectManager.registerWeights();
 	}
 }

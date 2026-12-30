@@ -16,7 +16,7 @@
 			"com.destinedtowander.ThothsEncyclopedia"
 		],
 		"client": [
-			"com.destinedtowander.ThothsEncyclopediaClient"
+          "com.destinedtowander.client.ThothsEncyclopediaClient"
 		],
 		"fabric-datagen": [
 			"com.destinedtowander.common.datagen.ThothsEncyclopediaDataGenerator"

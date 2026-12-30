@@ -1,6 +1,5 @@
 package com.destinedtowander.mixin.wanderer;
 
-import com.destinedtowander.ThothsEncyclopedia;
 import com.destinedtowander.common.cca.WanderersComponent;
 import com.destinedtowander.common.index.ModItems;
 import net.minecraft.client.network.AbstractClientPlayerEntity;

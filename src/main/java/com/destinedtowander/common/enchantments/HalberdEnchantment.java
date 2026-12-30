@@ -1,6 +1,6 @@
 package com.destinedtowander.common.enchantments;
 
-import com.destinedtowander.common.items.HalberdItem;
+import com.destinedtowander.common.items.halberd.HalberdItem;
 import net.minecraft.enchantment.Enchantment;
 import net.minecraft.enchantment.EnchantmentTarget;
 import net.minecraft.entity.EquipmentSlot;

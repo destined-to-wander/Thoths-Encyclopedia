@@ -4,6 +4,7 @@
   "compatibilityLevel": "JAVA_17",
   "plugin": "com.destinedtowander.AdornMixinPlugin",
   "mixins": [
+    "EffectCommandMixin",
     "ExperienceOrbEntityMixin",
     "HostileEntityMixin",
     "LivingEntityMixin",
@@ -11,7 +12,6 @@
     "RaiderEntityMixin",
     "RecipeBookOptionsMixin",
     "TridentEntityMixin",
-    "TridentItemMixin",
     "farmers_delight.RichSoilFarmlandBlockMixin",
     "inventory.InventoryScreenMixin",
     "inventory.ModSupportManagerMixin",

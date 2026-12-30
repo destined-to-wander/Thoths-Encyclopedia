@@ -1,7 +1,6 @@
 package com.destinedtowander.client.render.item;
 
 import com.destinedtowander.ThothsEncyclopedia;
-import com.destinedtowander.common.items.HalberdItem;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.DiffuseLighting;
@@ -11,7 +10,6 @@ import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.util.ModelIdentifier;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.ToolMaterials;
 import net.minecraft.util.Pair;
 import org.jetbrains.annotations.NotNull;
 
@@ -21,10 +19,10 @@ import java.util.List;
 public class WanderersSwordDynamicItemRenderer implements BuiltinItemRendererRegistry.DynamicItemRenderer {
     public static final List<ModelIdentifier> MODELS_TO_REGISTER = new ArrayList<>();
 
-    public static final Pair<ModelIdentifier, ModelIdentifier> DEFAULT_MODEL_IDENTIFIER = registerVariantModelPair("wanderers");
+    public static final Pair<ModelIdentifier, ModelIdentifier> DEFAULT_MODEL_IDENTIFIER = registerVariantModelPair();
 
-    private static @NotNull Pair<ModelIdentifier, ModelIdentifier> registerVariantModelPair(String name) {
-        String s = name + "_" + "sword";
+    private static @NotNull Pair<ModelIdentifier, ModelIdentifier> registerVariantModelPair() {
+        String s = "wanderers_sword";
 
         ModelIdentifier inventoryModelIdentifier = new ModelIdentifier(ThothsEncyclopedia.id(s + "_inventory"), "inventory");
         ModelIdentifier inHandModelIdentifier = new ModelIdentifier(ThothsEncyclopedia.id(s + "_in_hand"), "inventory");

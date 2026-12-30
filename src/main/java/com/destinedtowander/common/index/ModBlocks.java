@@ -1,20 +1,12 @@
 package com.destinedtowander.common.index;
 
-import com.destinedtowander.common.blocks.CinnamonSaplingGenerator;
-import com.destinedtowander.common.blocks.KilnBlock;
-import com.destinedtowander.common.blocks.PyrotechnicsTableBlock;
-import com.destinedtowander.common.blocks.SculkChargedAmalgamBlock;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroupEntries;
-import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
+import com.destinedtowander.common.blocks.*;
 import net.fabricmc.fabric.api.object.builder.v1.block.FabricBlockSettings;
 import net.minecraft.block.*;
 import net.minecraft.block.enums.Instrument;
 import net.minecraft.block.piston.PistonBehavior;
-import net.minecraft.block.sapling.JungleSaplingGenerator;
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemGroups;
-import net.minecraft.item.Items;
 import net.minecraft.registry.Registries;
 import net.minecraft.registry.Registry;
 import net.minecraft.sound.BlockSoundGroup;
@@ -383,6 +375,10 @@ public class ModBlocks {
 
     public static final KilnBlock KILN = registerBlock("kiln",
             new KilnBlock(FabricBlockSettings.copyOf(Blocks.BRICKS).strength(3.5F).luminance(createLightLevelFromLitBlockState(13)))
+    );
+
+    public static final PlayerChargeBlock PLAYER_CHARGE = registerHiddenBlock("player_charge",
+        new PlayerChargeBlock(FabricBlockSettings.copyOf(TNT))
     );
 
     // Wanderer set blocks

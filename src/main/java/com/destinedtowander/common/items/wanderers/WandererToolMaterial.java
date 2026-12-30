@@ -1,4 +1,4 @@
-package com.destinedtowander.common.items;
+package com.destinedtowander.common.items.wanderers;
 
 import net.minecraft.item.Items;
 import net.minecraft.item.ToolMaterial;

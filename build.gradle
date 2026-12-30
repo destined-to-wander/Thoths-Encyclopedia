@@ -1,5 +1,5 @@
 plugins {
-	id 'fabric-loom' version '1.9-SNAPSHOT'
+	id 'fabric-loom' version '1.19.4'
 	id 'maven-publish'
 }
 
@@ -89,6 +89,7 @@ repositories {
 fabricApi {
 	configureDataGeneration {
 		client = true
+		modId = "${mod_id}"
 	}
 }
 
@@ -142,12 +143,60 @@ dependencies {
 	modImplementation "dev.onyxstudios.cardinal-components-api:cardinal-components-block:${cardinal_components_version}"
 
 	//*/
+	modCompileOnly files('libs/modular_backpacks.jar')
+	/*/
+	modImplementation files('libs/modular_backpacks.jar')
+	//*/
+
+	//*/
+	modCompileOnly files('libs/arsenal.jar')
+	modCompileOnly files('libs/arsenal_fixed.jar')
+	/*/
+	modImplementation files('libs/arsenal.jar')
+	modImplementation files('libs/arsenal_fixed.jar')
+	//*/
+
+	/*/
+	modCompileOnly files('libs/astronomical.jar')
+	/*/
+	modImplementation files('libs/astronomical.jar')
+	//*/
+
+	//*/
+	/*
+	modCompileOnly files('libs/anima-archives.jar')
+	modCompileOnly files('libs/dominium.jar')
+	//*/
+	/*/
+	modImplementation files('libs/anima-archives.jar')
+	modImplementation files('libs/dominium.jar')
+	//*/
+
+	/*/
+	modCompileOnly files('libs/befoul.jar')
+	/*/
+	modImplementation files('libs/befoul.jar')
+	//*/
+
+	//*/
+	modCompileOnly files('libs/scriptor.jar')
+	/*/
+	modImplementation files('libs/scriptor.jar')
+	//*/
+
+	//*/
+	modCompileOnly files('libs/backport.jar')
+	/*/
+	modImplementation files('libs/backport.jar')
+	//*/
+
+	//*/
 	modCompileOnly files('libs/amarite.jar')
 	/*/
 	modImplementation files('libs/amarite.jar')
 	//*/
 
-	/*/
+	//*/
 	modCompileOnly files('libs/coffins.jar')
 	/*/
 	modImplementation files('libs/coffins.jar')

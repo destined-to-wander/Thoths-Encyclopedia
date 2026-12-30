@@ -3,7 +3,7 @@ package com.destinedtowander.common.cca;
 import com.destinedtowander.common.index.ModComponents;
 import com.destinedtowander.common.index.ModEnchantments;
 import com.destinedtowander.common.index.ModItems;
-import com.destinedtowander.common.items.WanderersArmorItem;
+import com.destinedtowander.common.items.wanderers.WanderersArmorItem;
 import dev.onyxstudios.cca.api.v3.component.sync.AutoSyncedComponent;
 import dev.onyxstudios.cca.api.v3.component.tick.CommonTickingComponent;
 import net.minecraft.enchantment.EnchantmentHelper;
@@ -19,12 +19,16 @@ import java.util.Set;
 
 public class WanderersComponent implements AutoSyncedComponent, CommonTickingComponent {
     public static final Set<EquipmentSlot> SLOTS = Set.of(EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET);
-    private final PlayerEntity player;
-    private boolean blocking = false;
-    private float parryCharge = 20.F;
+
     public static final Vec3i PARRY_BAR_COLOR = new Vec3i(26, 135, 160);
     public static final Vec3i FOCUS_BAR_COLOR = new Vec3i(53, 200, 136);
     public static final Vec3i FEEDBACK_BAR_COLOR = new Vec3i(86, 110, 239);
+
+    private final PlayerEntity player;
+    private boolean blocking = false;
+    private float parryCharge = 20.F;
+
+    private boolean wanderer = false;
 
     public WanderersComponent(PlayerEntity player) {
         this.player = player;
@@ -67,6 +71,15 @@ public class WanderersComponent implements AutoSyncedComponent, CommonTickingCom
     public boolean isBlocking() {
         if (!this.player.getMainHandStack().isOf(ModItems.WANDERERS_SWORD) || !this.player.isUsingItem()) this.setBlocking(false);
         return this.blocking;
+    }
+
+    public boolean isWanderer() {
+        return this.wanderer;
+    }
+
+    public void setWanderer(boolean wanderer) {
+        this.wanderer = wanderer;
+        this.sync();
     }
 
     public void setBlocking(boolean blocking) {
