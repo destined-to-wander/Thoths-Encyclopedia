@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "thothpedia:block/amethine_geode",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "thothpedia:block/amethine_geode"
+    },
+    "axis=z": {
+      "model": "thothpedia:block/amethine_geode",
+      "x": 90
+    }
+  }
+}

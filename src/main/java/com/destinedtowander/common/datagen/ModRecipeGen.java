@@ -5,14 +5,14 @@ import com.destinedtowander.common.index.ModItems;
 import com.destinedtowander.common.index.ModTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricRecipeProvider;
+import net.minecraft.block.Blocks;
 import net.minecraft.data.server.recipe.RecipeJsonProvider;
-import net.minecraft.data.server.recipe.RecipeProvider;
 import net.minecraft.data.server.recipe.ShapedRecipeJsonBuilder;
 import net.minecraft.data.server.recipe.ShapelessRecipeJsonBuilder;
 import net.minecraft.item.ItemConvertible;
 import net.minecraft.item.Items;
 import net.minecraft.recipe.book.RecipeCategory;
-import net.minecraft.registry.tag.TagKey;
+import net.minecraft.registry.tag.ItemTags;
 
 import java.util.List;
 import java.util.function.Consumer;
@@ -26,8 +26,19 @@ public class ModRecipeGen extends FabricRecipeProvider {
     public void generate(Consumer<RecipeJsonProvider> consumer) {
         offerSmelting(consumer, List.of(ModItems.RAW_SCULKSTEEL), RecipeCategory.MISC, ModItems.SCULKSTEEL_INGOT, 0.7F, 200, "thothpedia");
         offerBlasting(consumer, List.of(ModItems.RAW_SCULKSTEEL), RecipeCategory.MISC, ModItems.SCULKSTEEL_INGOT, 0.7F, 100, "thothpedia");
-        ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.WAYWARD_MEDLEY).input(ModItems.WAYWARD_CLOTH).input(Items.LEATHER).input(Items.PHANTOM_MEMBRANE)
+        ShapelessRecipeJsonBuilder.create(RecipeCategory.MISC, ModItems.WAYWARD_MEDLEY)
+            .input(ModItems.WAYWARD_CLOTH).input(Items.LEATHER).input(Items.PHANTOM_MEMBRANE)
             .criterion("has_wayward_cloth", conditionsFromItem(ModItems.WAYWARD_CLOTH)).offerTo(consumer);
+
+        ShapedRecipeJsonBuilder.create(RecipeCategory.REDSTONE, ModBlocks.PLAYER_CHARGE, 2)
+            .input('#', ItemTags.WOOL)
+            .input('P', Items.PHANTOM_MEMBRANE)
+            .input('T', Blocks.TNT)
+            .pattern("P")
+            .pattern("T")
+            .pattern("#")
+            .criterion("has_player_charge", conditionsFromItem(ModBlocks.PLAYER_CHARGE))
+            .offerTo(consumer);
 
         offerQuadBarkBlockRecipe(consumer, ModBlocks.CINNAMON_WOOD, ModBlocks.CINNAMON_LOG);
         offerQuadBarkBlockRecipe(consumer, ModBlocks.STRIPPED_CINNAMON_WOOD, ModBlocks.STRIPPED_CINNAMON_LOG);

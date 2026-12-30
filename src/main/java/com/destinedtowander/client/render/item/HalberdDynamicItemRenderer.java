@@ -1,7 +1,7 @@
 package com.destinedtowander.client.render.item;
 
 import com.destinedtowander.ThothsEncyclopedia;
-import com.destinedtowander.common.items.HalberdItem;
+import com.destinedtowander.common.items.halberd.HalberdItem;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.DiffuseLighting;

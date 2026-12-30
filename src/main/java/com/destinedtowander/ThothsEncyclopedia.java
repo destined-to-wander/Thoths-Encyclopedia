@@ -3,17 +3,15 @@ package com.destinedtowander;
 import com.destinedtowander.client.particle.ModParticles;
 import com.destinedtowander.common.index.ModScreenHandlers;
 import com.destinedtowander.common.index.*;
+import com.destinedtowander.common.items.hunter.BolaEffectManager;
+import com.destinedtowander.compat.astronomical.AstronomicalCompat;
 import net.fabricmc.api.ModInitializer;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModification;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.minecraft.block.PowderSnowBlock;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.recipe.BrewingRecipeRegistry;
+import net.minecraft.recipe.Ingredient;
 import net.minecraft.recipe.book.RecipeBookCategory;
 import net.minecraft.util.Identifier;
-import net.minecraft.world.biome.Biome;
-import net.minecraft.world.biome.BiomeKeys;
-import net.minecraft.world.gen.feature.Feature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -35,6 +33,7 @@ public class ThothsEncyclopedia implements ModInitializer {
 		ModRecipeTypes.register();
 		ModRecipeSerializers.register();
 		ModScreenHandlers.register();
+		ModEffects.register();
 		ModEnchantments.register();
 		ModBlocks.register();
 		ModBlockEntities.register();
@@ -42,5 +41,10 @@ public class ThothsEncyclopedia implements ModInitializer {
 		ModItemGroup.register();
 		ModTrades.register();
 		ModParticles.register();
+
+		if (FabricLoader.getInstance().isModLoaded("astronomical")) AstronomicalCompat.registerAstralEssenceRecipe();
+
+		BolaEffectManager.register();
+		BolaEffectManager.registerWeights();
 	}
 }

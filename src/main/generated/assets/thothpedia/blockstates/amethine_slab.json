@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "thothpedia:block/amethine_slab"
+    },
+    "type=double": {
+      "model": "thothpedia:block/amethine_planks"
+    },
+    "type=top": {
+      "model": "thothpedia:block/amethine_slab_top"
+    }
+  }
+}

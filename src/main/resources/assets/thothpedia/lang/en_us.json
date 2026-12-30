@@ -24,15 +24,45 @@
   "enchantment.thothpedia.focus.desc": "Parry charge depletes overtime and heals you for damage parried",
   "enchantment.thothpedia.feedback": "Feedback",
   "enchantment.thothpedia.feedback.desc": "Parried damage is reflected back to the enemy",
+  "enchantment.thothpedia.rend": "Rend",
+  "enchantment.thothpedia.rend.desc": "Strikes will stack Rend, and parrying causes all Rend stacks inflicted by you to inflict damage",
   "enchantment.thothpedia.rampant": "Rampant",
   "enchantment.thothpedia.rampant.desc": "Combos continuously increase attack speed",
-  "enchantment.thothpedia.rend": "Rend",
-  "enchantment.thothpedia.rend.desc": "Combos charge the weapon, when fully charged next hit will deal more damage and inflict slowness",
+
+  "effect.thothpedia.rend": "Rend",
+  "effect.thothpedia.rend.desc": "Having strikes parried consumes Rend to deal damage",
+
+  "effect.thothpedia.catatheosis": "Catatheosis",
+  "effect.thothpedia.catatheosis.desc": "Forces gods to fall",
+
+  "effect.thothpedia.aberration": "Aberration",
+  "effect.thothpedia.aberration.desc": "Obscures the laws of this world's reality",
+
+  "death.attack.rend": "%1$s was torn apart",
+  "death.attack.rend.player": "%1$s was torn apart by %2$s",
+  "death.attack.rend.item": "%1$s was torn apart by %2$s using %3$s",
+
+  "death.attack.feedback": "%1$s couldn't face the consequences of their own actions",
+  "death.attack.feedback.player": "%2$s did to %1$s what they did to them",
+  "death.attack.feedback.item": "%2$s used %3$s to make %1$s reflect on their actions",
 
   "item.thothpedia.scarf": "Scarf",
   "item.thothpedia.quiver": "Quiver",
   "item.thothpedia.knapsack": "Knapsack",
   "item.thothpedia.crafting_expander": "Crafting Expander",
+
+  "item.thothpedia.bola": "Bola",
+  "item.thothpedia.astral_essence": "Astral Essence",
+  "item.thothpedia.catatheione": "Catatheione",
+  "item.thothpedia.aberrated_shrieker": "Aberrated Shrieker",
+
+  "entity.thothpedia.player_charge": "Player Charge",
+  "entity.thothpedia.catatheione": "Catatheione",
+
+  "entity.thothpedia.bola": "Bola",
+  "item.thothpedia.bola.effect.freezing": "Freezing",
+  "item.thothpedia.bola.effect.fire": "Flaming",
+  "item.thothpedia.bola.effect.potion": "Effect",
 
   "item.thothpedia.raw_sculksteel": "Raw Sculksteel",
   "item.thothpedia.sculksteel_ingot": "Sculksteel Ingot",
@@ -43,11 +73,13 @@
   "item.thothpedia.knapsack.tooltip": "Can't be removed if there are items inside",
 
   "item.thothpedia.wanderer_chestplate_desc": "Increases air speed by 60%.",
+  "item.thothpedia.wanderer_boots_desc": "+5 safe fall distance",
   "item.thothpedia.set_bonus" : "Set Bonus:",
   "item.thothpedia.wanderer_slow_falling" : "Reworks Slow Falling Effect to fall slower when holding jump and faster when sneaking.",
 
   "block.thothpedia.pyrotechnics_table": "Pyrotechnics Table",
   "block.thothpedia.kiln": "Kiln",
+  "block.thothpedia.player_charge": "Anti-Player Charge",
   "block.thothpedia.sculk_charged_amalgam": "Sculk-charged Amalgam",
 
   "block.thothpedia.cinnamon_planks": "Cinnamon Planks",

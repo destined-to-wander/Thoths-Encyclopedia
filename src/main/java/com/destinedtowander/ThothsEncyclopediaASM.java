@@ -26,6 +26,7 @@ public class ThothsEncyclopediaASM implements Runnable{
             ClassTinkerers.enumBuilder(recipeBookGroupTarget, itemStackParamType).addEnum(FIRING_BLOCKS, getBlocksGroupStacks()).build();
             ClassTinkerers.enumBuilder(recipeBookGroupTarget, itemStackParamType).addEnum(FIRING_MISC, getMiscGroupStacks()).build();
         }
+
     }
 
     public static Supplier<Object[]> getMiscGroupStacks() {

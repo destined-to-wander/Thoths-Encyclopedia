@@ -16,14 +16,25 @@ public class AdornMixinPlugin implements IMixinConfigPlugin {
         "com.destinedtowander.mixin.farmers_delight.RichSoilFarmlandBlockMixin",
         () -> FabricLoader.getInstance().isModLoaded("farmersdelight") && FabricLoader.getInstance().isModLoaded("simple_copper_pipes"),
         "com.destinedtowander.mixin.inventory.ModSupportManagerMixin",
-        () -> FabricLoader.getInstance().isModLoaded("coffins")
+        () -> FabricLoader.getInstance().isModLoaded("coffins"),
+        "com.destinedtowander.mixin.godfall.SculkShriekerBlockEntityMixin",
+        () -> FabricLoader.getInstance().isModLoaded("befoul"),
+        "com.destinedtowander.mixin.befoul.BlotEntityClassMixin",
+        () -> FabricLoader.getInstance().isModLoaded("befoul"),
+        "com.destinedtowander.mixin.godfall.GodfallCrossbowMixin",
+        () -> FabricLoader.getInstance().isModLoaded("enchancement"),
+        "com.destinedtowander.mixin.godfall.CrossbowItemMixin",
+        () -> FabricLoader.getInstance().isModLoaded("enchancement"),
+        "com.destinedtowander.mixin.godfall.BrewingStandBlockEntityMixin",
+        () -> FabricLoader.getInstance().isModLoaded("astronomical"),
+        "com.destinedtowander.mixin.godfall.AllowBrewingStandToBrewGlowstone",
+        () -> FabricLoader.getInstance().isModLoaded("astronomical")
     );
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
         return CONDITIONS.getOrDefault(mixinClassName, () -> true).get();
     }
-
 
     @Override
     public void onLoad(String mixinPackage) {

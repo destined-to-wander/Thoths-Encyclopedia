@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "thothpedia:amethine_dendrite",
+    "thothpedia:amethine_geode",
+    "thothpedia:stripped_amethine_dendrite",
+    "thothpedia:stripped_amethine_geode"
+  ]
+}

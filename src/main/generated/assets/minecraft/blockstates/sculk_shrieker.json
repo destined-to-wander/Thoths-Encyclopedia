@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "aberrated=false,can_summon=false": {
+      "model": "minecraft:block/sculk_shrieker"
+    },
+    "aberrated=false,can_summon=true": {
+      "model": "minecraft:block/sculk_shrieker_can_summon"
+    },
+    "aberrated=true,can_summon=false": {
+      "model": "minecraft:block/sculk_shrieker_aberrated"
+    },
+    "aberrated=true,can_summon=true": {
+      "model": "minecraft:block/sculk_shrieker_aberrated"
+    }
+  }
+}

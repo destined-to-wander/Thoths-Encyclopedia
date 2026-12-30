@@ -1,0 +1,91 @@
+package com.destinedtowander.client;
+
+import com.destinedtowander.client.gui.screen.recipebook.RecipeBookGroups;
+import com.destinedtowander.client.particle.LungeAttackParticle;
+import com.destinedtowander.client.particle.ModParticles;
+import com.destinedtowander.client.render.entity.CatathioneEntityRenderer;
+import com.destinedtowander.client.render.entity.ScarfTrinketRenderer;
+import com.destinedtowander.client.render.item.HalberdDynamicItemRenderer;
+import com.destinedtowander.client.render.item.WanderersSwordDynamicItemRenderer;
+import com.destinedtowander.common.cca.WanderersComponent;
+import com.destinedtowander.client.render.entity.models.BolaEntityModel;
+import com.destinedtowander.client.render.entity.BolaEntityRenderer;
+import com.destinedtowander.client.render.entity.PlayerChargeEntityRenderer;
+import com.destinedtowander.common.index.ModEntities;
+import com.destinedtowander.common.index.ModItems;
+import com.destinedtowander.common.index.ModScreens;
+import dev.emi.trinkets.api.client.TrinketRendererRegistry;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.fabricmc.loader.api.FabricLoader;
+import net.minecraft.client.item.ModelPredicateProviderRegistry;
+import net.minecraft.client.render.entity.model.EntityModelLayer;
+import net.minecraft.entity.player.PlayerEntity;
+import net.minecraft.item.CrossbowItem;
+import net.minecraft.item.DyeableItem;
+import net.minecraft.item.Items;
+
+import static com.destinedtowander.ThothsEncyclopedia.id;
+
+public class ThothsEncyclopediaClient implements ClientModInitializer {
+    public static PlayerEntity renderingPlayer = null;
+
+    public static final EntityModelLayer BOLA = new EntityModelLayer(id("bola"), "bola");
+
+    @Override
+    public void onInitializeClient() {
+        // Built-in Item Renderers
+        BuiltinItemRendererRegistry.INSTANCE.register(ModItems.DIAMOND_HALBERD, new HalberdDynamicItemRenderer());
+        BuiltinItemRendererRegistry.INSTANCE.register(ModItems.IRON_HALBERD, new HalberdDynamicItemRenderer());
+        BuiltinItemRendererRegistry.INSTANCE.register(ModItems.GOLD_HALBERD, new HalberdDynamicItemRenderer());
+        BuiltinItemRendererRegistry.INSTANCE.register(ModItems.NETHERITE_HALBERD, new HalberdDynamicItemRenderer());
+
+        BuiltinItemRendererRegistry.INSTANCE.register(ModItems.WANDERERS_SWORD, new WanderersSwordDynamicItemRenderer());
+
+        // Force load the weapon models (otherwise since they're never called they wouldn't be loaded by default)
+        ModelLoadingPlugin.register(pluginContext -> pluginContext.addModels(HalberdDynamicItemRenderer.MODELS_TO_REGISTER));
+        ModelLoadingPlugin.register(pluginContext -> pluginContext.addModels(WanderersSwordDynamicItemRenderer.MODELS_TO_REGISTER));
+
+        // Recipe book
+        RecipeBookGroups.init();
+
+        // Entity Models & Renderers
+        EntityModelLayerRegistry.registerModelLayer(BOLA, BolaEntityModel::getTexturedModelData);
+        EntityRendererRegistry.register(
+            ModEntities.PLAYER_CHARGE,
+            PlayerChargeEntityRenderer::new
+        );
+        EntityRendererRegistry.register(ModEntities.BOLA, BolaEntityRenderer::new);
+        EntityRendererRegistry.register(ModEntities.CATATHEIONE, CatathioneEntityRenderer::new);
+
+        // Wanderer sword predicates
+        ModelPredicateProviderRegistry.register(ModItems.WANDERERS_SWORD, id("blocking"),
+            (stack, world, entity, seed) ->
+                entity instanceof PlayerEntity player && WanderersComponent.get(player).isBlocking() ? 1.0F : 0.0F
+        );
+        ModelPredicateProviderRegistry.register(ModItems.WANDERERS_SWORD, id("parrying"),
+            (stack, world, entity, seed) ->
+                entity instanceof PlayerEntity player && WanderersComponent.get(player).isParrying() ? 1.0F : 0.0F
+        );
+
+        //Crossbow predicates
+        ModelPredicateProviderRegistry.register(Items.CROSSBOW, id("bola"), (stack, world, entity, seed) -> CrossbowItem.hasProjectile(stack, ModItems.BOLA) && CrossbowItem.isCharged(stack) ? 1.0F : 0.0F);
+
+        // Particles
+        ParticleFactoryRegistry.getInstance().register(ModParticles.LUNGE_ATTACK, LungeAttackParticle.Factory::new);
+
+        if (FabricLoader.getInstance().isModLoaded("enchancement")) ModelPredicateProviderRegistry.register(Items.CROSSBOW, id("catatheosis"), (stack, world, entity, seed) -> CrossbowItem.hasProjectile(stack, ModItems.CATATHEIONE) && CrossbowItem.isCharged(stack) ? 1.0F : 0.0F);
+
+        // Pyro table
+        ModScreens.register();
+
+        // Scarves
+        TrinketRendererRegistry.registerRenderer(ModItems.SCARF, new ScarfTrinketRenderer());
+        ColorProviderRegistry.ITEM.register((stack, tintIndex) -> tintIndex > 0 ? -1 : ((DyeableItem) stack.getItem()).getColor(stack), ModItems.SCARF);
+    }
+}

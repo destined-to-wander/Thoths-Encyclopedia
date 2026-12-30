@@ -1,15 +1,19 @@
 package com.destinedtowander.common.datagen;
 
+import com.destinedtowander.common.Infrastructure.IAberratedSculkShrieker;
 import com.destinedtowander.common.index.ModBlocks;
 import com.destinedtowander.common.index.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricModelProvider;
 import net.minecraft.block.Blocks;
 import net.minecraft.data.client.*;
-import net.minecraft.data.family.BlockFamily;
+import net.minecraft.registry.Registries;
+import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
 
+import static com.destinedtowander.ThothsEncyclopedia.MOD_ID;
 import static com.destinedtowander.ThothsEncyclopedia.id;
+import static net.minecraft.data.client.TextureMap.getSubId;
 
 public class ModModelGen extends FabricModelProvider {
     public ModModelGen(FabricDataOutput output) {
@@ -23,6 +27,8 @@ public class ModModelGen extends FabricModelProvider {
             TextureMap.layer0(id("item/quiver")),
             generator.writer
         );
+        generator.register(ModItems.BOLA, Models.GENERATED);
+        generator.register(ModItems.ASTRAL_ESSENCE, Models.GENERATED);
         generator.register(ModItems.RAW_SCULKSTEEL, Models.GENERATED);
         generator.register(ModItems.SCULKSTEEL_INGOT, Models.GENERATED);
         generator.register(ModItems.WAYWARD_MEDLEY, Models.GENERATED);
@@ -31,11 +37,37 @@ public class ModModelGen extends FabricModelProvider {
         generator.register(ModItems.WANDERERS_CHESTPLATE, Models.GENERATED);
         generator.register(ModItems.WANDERERS_LEGGINGS, Models.GENERATED);
         generator.register(ModItems.WANDERERS_BOOTS, Models.GENERATED);
+        generator.register(ModItems.CATATHEIONE, Models.GENERATED);
     }
 
     @Override
     public void generateBlockStateModels(BlockStateModelGenerator generator) {
         generator.registerSimpleCubeAll(ModBlocks.SCULK_CHARGED_AMALGAM);
+
+        final Identifier PlayerChargeModelId = TexturedModel.CUBE_BOTTOM_TOP.upload(ModBlocks.PLAYER_CHARGE, generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(ModBlocks.PLAYER_CHARGE, PlayerChargeModelId));
+        generator.registerParentedItemModel(ModBlocks.PLAYER_CHARGE, PlayerChargeModelId);
+
+        // Aberrated Shrieker
+        Identifier AberratedShriekerMap = Models.TEMPLATE_SCULK_SHRIEKER.upload(Blocks.SCULK_SHRIEKER,"_aberrated", new TextureMap()
+            .put(TextureKey.PARTICLE, getSubId(Blocks.SCULK_SHRIEKER, "_bottom"))
+            .put(TextureKey.SIDE, getSubId(Blocks.SCULK_SHRIEKER, "_side"))
+            .put(TextureKey.TOP, getSubId(Blocks.SCULK_SHRIEKER, "_top"))
+            .put(TextureKey.INNER_TOP, new Identifier(MOD_ID, Registries.BLOCK.getId(Blocks.SCULK_SHRIEKER).getPath()).withPath(p -> "block/" + p + "_aberrated_inner_top"))
+            .put(TextureKey.BOTTOM, getSubId(Blocks.SCULK_SHRIEKER, "_bottom")), generator.modelCollector);
+
+        Identifier identifier = Models.TEMPLATE_SCULK_SHRIEKER.upload(Blocks.SCULK_SHRIEKER, TextureMap.sculkShrieker(false), generator.modelCollector);
+        Identifier identifier2 = Models.TEMPLATE_SCULK_SHRIEKER.upload(Blocks.SCULK_SHRIEKER, "_can_summon", TextureMap.sculkShrieker(true), generator.modelCollector);
+
+        BlockStateVariantMap shriekerMap = BlockStateVariantMap.create(Properties.CAN_SUMMON, IAberratedSculkShrieker.ABERRATED)
+            .register(true, true, BlockStateVariant.create().put(VariantSettings.MODEL, AberratedShriekerMap))
+            .register(false, true, BlockStateVariant.create().put(VariantSettings.MODEL, AberratedShriekerMap))
+            .register(true, false, BlockStateVariant.create().put(VariantSettings.MODEL, identifier2))
+            .register(false, false, BlockStateVariant.create().put(VariantSettings.MODEL, identifier));
+
+        generator.blockStateCollector.accept(VariantsBlockStateSupplier.create(Blocks.SCULK_SHRIEKER).coordinate(shriekerMap));
+
+        generator.registerParentedItemModel(ModItems.ABERRATED_SHRIEKER, AberratedShriekerMap);
 
         // Cinnamon
         generator.registerSimpleCubeAll(ModBlocks.CINNAMON_PLANKS);
@@ -176,5 +208,75 @@ public class ModModelGen extends FabricModelProvider {
         generator.excludeFromSimpleItemModelGeneration(ModBlocks.FROSTBARK_WALL_SIGN);
 
         generator.registerFlowerPotPlant(ModBlocks.FROSTBARK_SAPLING, ModBlocks.POTTED_FROSTBARK_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+
+        // Amethine
+        generator.registerSimpleCubeAll(ModBlocks.AMETHINE_PLANKS);
+        final TextureMap amethinePlanksTexture = TextureMap.all(id("block/amethine_planks"))
+            .put(TextureKey.PARTICLE,id("block/amethine_planks"));
+        generator.registerLog(ModBlocks.AMETHINE_DENDRITE)
+            .log(ModBlocks.AMETHINE_DENDRITE)
+            .wood(ModBlocks.AMETHINE_GEODE);
+        generator.registerLog(ModBlocks.STRIPPED_AMETHINE_DENDRITE)
+            .log(ModBlocks.STRIPPED_AMETHINE_DENDRITE)
+            .wood(ModBlocks.STRIPPED_AMETHINE_GEODE);
+
+        final Identifier amethinePressurePlate = Models.PRESSURE_PLATE_UP.upload(ModBlocks.AMETHINE_PRESSURE_PLATE, amethinePlanksTexture, generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createPressurePlateBlockState(ModBlocks.AMETHINE_PRESSURE_PLATE,
+            amethinePressurePlate,
+            Models.PRESSURE_PLATE_DOWN.upload(ModBlocks.AMETHINE_PRESSURE_PLATE, amethinePlanksTexture, generator.modelCollector)
+        ));
+        generator.registerParentedItemModel(ModBlocks.AMETHINE_PRESSURE_PLATE, amethinePressurePlate);
+
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createFenceBlockState(ModBlocks.AMETHINE_FENCE,
+            Models.FENCE_POST.upload(ModBlocks.AMETHINE_FENCE, amethinePlanksTexture, generator.modelCollector),
+            Models.FENCE_SIDE.upload(ModBlocks.AMETHINE_FENCE, amethinePlanksTexture, generator.modelCollector)
+        ));
+        generator.registerParentedItemModel(ModBlocks.AMETHINE_FENCE, Models.FENCE_INVENTORY.upload(ModBlocks.AMETHINE_FENCE, amethinePlanksTexture, generator.modelCollector));
+
+        final Identifier amethineFenceGateModel = Models.TEMPLATE_FENCE_GATE.upload(ModBlocks.AMETHINE_FENCE_GATE, amethinePlanksTexture, generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createFenceGateBlockState(ModBlocks.AMETHINE_FENCE_GATE,
+            Models.TEMPLATE_FENCE_GATE_OPEN.upload(ModBlocks.AMETHINE_FENCE_GATE, amethinePlanksTexture, generator.modelCollector),
+            amethineFenceGateModel,
+            Models.TEMPLATE_FENCE_GATE_WALL_OPEN.upload(ModBlocks.AMETHINE_FENCE_GATE, amethinePlanksTexture, generator.modelCollector),
+            Models.TEMPLATE_FENCE_GATE_WALL.upload(ModBlocks.AMETHINE_FENCE_GATE, amethinePlanksTexture, generator.modelCollector),
+            false
+        ));
+        generator.registerParentedItemModel(ModBlocks.AMETHINE_FENCE_GATE, amethineFenceGateModel);
+
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createButtonBlockState(ModBlocks.AMETHINE_BUTTON,
+            Models.BUTTON.upload(ModBlocks.AMETHINE_BUTTON, amethinePlanksTexture, generator.modelCollector),
+            Models.BUTTON_PRESSED.upload(ModBlocks.AMETHINE_BUTTON, amethinePlanksTexture, generator.modelCollector)
+        ));
+        generator.registerParentedItemModel(ModBlocks.AMETHINE_BUTTON, Models.BUTTON_INVENTORY.upload(ModBlocks.AMETHINE_BUTTON, amethinePlanksTexture, generator.modelCollector));
+
+        final Identifier amethineStairsModel = Models.STAIRS.upload(ModBlocks.AMETHINE_STAIRS, amethinePlanksTexture, generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createStairsBlockState(ModBlocks.AMETHINE_STAIRS,
+            Models.INNER_STAIRS.upload(ModBlocks.AMETHINE_STAIRS, amethinePlanksTexture, generator.modelCollector),
+            amethineStairsModel,
+            Models.OUTER_STAIRS.upload(ModBlocks.AMETHINE_STAIRS, amethinePlanksTexture, generator.modelCollector)
+        ));
+        generator.registerParentedItemModel(ModBlocks.AMETHINE_STAIRS, amethineStairsModel);
+
+        final Identifier amethineSlabModel = Models.SLAB.upload(ModBlocks.AMETHINE_SLAB, amethinePlanksTexture, generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createSlabBlockState(ModBlocks.AMETHINE_SLAB,
+            amethineSlabModel,
+            Models.SLAB_TOP.upload(ModBlocks.AMETHINE_SLAB, amethinePlanksTexture, generator.modelCollector),
+            id("block/amethine_planks")
+        ));
+        generator.registerParentedItemModel(ModBlocks.AMETHINE_SLAB, amethineSlabModel);
+
+        generator.registerDoor(ModBlocks.AMETHINE_DOOR);
+        generator.registerOrientableTrapdoor(ModBlocks.AMETHINE_TRAPDOOR);
+        generator.registerSingleton(ModBlocks.AMETHINE_LEAVES, TexturedModel.LEAVES);
+
+        generator.registerHangingSign(ModBlocks.STRIPPED_AMETHINE_DENDRITE, ModBlocks.AMETHINE_HANGING_SIGN, ModBlocks.AMETHINE_WALL_HANGING_SIGN);
+
+        Identifier amethineSignModel = Models.PARTICLE.upload(ModBlocks.AMETHINE_SIGN, TextureMap.particle(ModBlocks.AMETHINE_PLANKS), generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(ModBlocks.AMETHINE_SIGN, amethineSignModel));
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(ModBlocks.AMETHINE_WALL_SIGN, amethineSignModel));
+        generator.registerItemModel(ModBlocks.AMETHINE_SIGN.asItem());
+        generator.excludeFromSimpleItemModelGeneration(ModBlocks.AMETHINE_WALL_SIGN);
+
+        generator.registerFlowerPotPlant(ModBlocks.AMETHINE_SAPLING, ModBlocks.POTTED_AMETHINE_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
     }
 }

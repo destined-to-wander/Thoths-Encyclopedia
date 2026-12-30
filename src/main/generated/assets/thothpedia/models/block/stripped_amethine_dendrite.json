@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "thothpedia:block/stripped_amethine_dendrite_top",
+    "side": "thothpedia:block/stripped_amethine_dendrite"
+  }
+}

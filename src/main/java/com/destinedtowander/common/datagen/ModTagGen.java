@@ -30,6 +30,11 @@ public class ModTagGen {
                 .add(ModBlocks.STRIPPED_FROSTBARK_LOG.asItem())
                 .add(ModBlocks.FROSTBARK_WOOD.asItem())
                 .add(ModBlocks.STRIPPED_FROSTBARK_WOOD.asItem());
+            getOrCreateTagBuilder(ModTags.ModItemTags.AMETHINE_LOGS)
+                .add(ModBlocks.AMETHINE_DENDRITE.asItem())
+                .add(ModBlocks.AMETHINE_GEODE.asItem())
+                .add(ModBlocks.STRIPPED_AMETHINE_DENDRITE.asItem())
+                .add(ModBlocks.STRIPPED_AMETHINE_GEODE.asItem());
         }
     }
 
@@ -50,6 +55,11 @@ public class ModTagGen {
                 .add(ModBlocks.STRIPPED_FROSTBARK_LOG)
                 .add(ModBlocks.FROSTBARK_WOOD)
                 .add(ModBlocks.STRIPPED_FROSTBARK_WOOD);
+            getOrCreateTagBuilder(ModTags.ModBlockTags.AMETHINE_LOGS)
+                .add(ModBlocks.AMETHINE_DENDRITE)
+                .add(ModBlocks.STRIPPED_AMETHINE_DENDRITE)
+                .add(ModBlocks.AMETHINE_GEODE)
+                .add(ModBlocks.STRIPPED_AMETHINE_GEODE);
             getOrCreateTagBuilder(BlockTags.PICKAXE_MINEABLE)
                 .add(ModBlocks.KILN)
                 .add(ModBlocks.SCULK_CHARGED_AMALGAM)

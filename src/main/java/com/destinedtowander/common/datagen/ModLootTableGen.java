@@ -1,14 +1,19 @@
 package com.destinedtowander.common.datagen;
 
+import com.destinedtowander.ThothsEncyclopedia;
+import com.destinedtowander.common.Infrastructure.IAberratedSculkShrieker;
 import com.destinedtowander.common.index.ModBlocks;
 import com.destinedtowander.common.index.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootTableProvider;
+import net.minecraft.block.Blocks;
+import net.minecraft.loot.LootPool;
 import net.minecraft.loot.LootTable;
+import net.minecraft.loot.condition.BlockStatePropertyLootCondition;
 import net.minecraft.loot.entry.ItemEntry;
 import net.minecraft.loot.function.SetCountLootFunction;
 import net.minecraft.loot.provider.number.ConstantLootNumberProvider;
-import net.minecraft.registry.Registries;
+import net.minecraft.predicate.StatePredicate;
 
 public class ModLootTableGen extends FabricBlockLootTableProvider {
     protected ModLootTableGen(FabricDataOutput dataOutput) {
@@ -17,8 +22,12 @@ public class ModLootTableGen extends FabricBlockLootTableProvider {
 
     @Override
     public void generate() {
+
+        ThothsEncyclopedia.LOGGER.info("Generating Thoth's Encyclopedia block loot tables");
+
         addDrop(ModBlocks.PYROTECHNICS_TABLE);
         addDrop(ModBlocks.KILN);
+        addDrop(ModBlocks.PLAYER_CHARGE);
 
         addDrop(ModBlocks.CINNAMON_PLANKS);
         addDrop(ModBlocks.CINNAMON_LOG);
@@ -71,5 +80,20 @@ public class ModLootTableGen extends FabricBlockLootTableProvider {
             )
         );
         addDrop(ModBlocks.SCULK_CHARGED_AMALGAM, amalgamTable);
+
+        LootTable.Builder shriekerTable = LootTable.builder()
+            .pool(LootPool.builder()
+                .conditionally(BlockStatePropertyLootCondition.builder(Blocks.SCULK_SHRIEKER).properties(StatePredicate.Builder.create().exactMatch(IAberratedSculkShrieker.ABERRATED, true)))
+                .conditionally(WITH_SILK_TOUCH)
+                .rolls(ConstantLootNumberProvider.create(1.0F))
+                .with(ItemEntry.builder(ModItems.ABERRATED_SHRIEKER))
+            ).pool(
+            LootPool.builder()
+                .conditionally(BlockStatePropertyLootCondition.builder(Blocks.SCULK_SHRIEKER).properties(StatePredicate.Builder.create().exactMatch(IAberratedSculkShrieker.ABERRATED, false)))
+                .conditionally(WITH_SILK_TOUCH)
+                .rolls(ConstantLootNumberProvider.create(1.0F))
+                .with(ItemEntry.builder(Blocks.SCULK_SHRIEKER.asItem()))
+        );
+        addDrop(Blocks.SCULK_SHRIEKER, shriekerTable);
     }
 }

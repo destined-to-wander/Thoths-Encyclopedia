@@ -1,6 +1,10 @@
 package com.destinedtowander.common.index;
 
 import com.destinedtowander.common.items.*;
+import com.destinedtowander.common.items.halberd.HalberdItem;
+import com.destinedtowander.common.items.hunter.BolaItem;
+import com.destinedtowander.common.items.wanderers.WanderersArmorItem;
+import com.destinedtowander.common.items.wanderers.WanderersSwordItem;
 import dev.emi.trinkets.api.TrinketItem;
 import net.minecraft.block.Blocks;
 import net.minecraft.item.*;
@@ -54,6 +58,10 @@ public class ModItems {
     public static final Item WANDERERS_BOOTS;
     public static final Item WANDERERS_SWORD;
     public static final Item RAW_SCULKSTEEL;
+    public static final Item BOLA;
+    public static final Item ASTRAL_ESSENCE;
+    public static final Item ABERRATED_SHRIEKER;
+    public static final Item CATATHEIONE;
     public static final Item SCULKSTEEL_INGOT;
     public static final Item WAYWARD_MEDLEY;
     public static final Item WAYWARD_CLOTH;
@@ -61,6 +69,8 @@ public class ModItems {
     public static final Item CINNAMON_SIGN;
     public static final Item FROSTBARK_HANGING_SIGN;
     public static final Item FROSTBARK_SIGN;
+    public static final Item AMETHINE_HANGING_SIGN;
+    public static final Item AMETHINE_SIGN;
 
     static {
         // Weapons
@@ -86,6 +96,12 @@ public class ModItems {
         FROSTBARK_SIGN = registerItem("frostbark_sign",
             new SignItem(new Item.Settings().maxCount(16),ModBlocks.FROSTBARK_SIGN,ModBlocks.FROSTBARK_WALL_SIGN)
         );
+        AMETHINE_HANGING_SIGN = registerItem("amethine_hanging_sign",
+            new HangingSignItem(ModBlocks.AMETHINE_HANGING_SIGN,ModBlocks.AMETHINE_WALL_HANGING_SIGN, new Item.Settings().maxCount(16))
+        );
+        AMETHINE_SIGN = registerItem("amethine_sign",
+            new SignItem(new Item.Settings().maxCount(16),ModBlocks.AMETHINE_SIGN,ModBlocks.AMETHINE_WALL_SIGN)
+        );
 
         // Misc
         KNAPSACK = registerItem("knapsack", new KnapsackItem(new Item.Settings().maxCount(1)));
@@ -94,6 +110,10 @@ public class ModItems {
         SCARF = registerItem("scarf", new ScarfItem(new Item.Settings().maxCount(1)));
 
         // Hidden stuff
+        ABERRATED_SHRIEKER = registerHiddenItem("aberrated_shrieker", new AlternateBlockItem(Blocks.SCULK_SHRIEKER, new Item.Settings()));
+        BOLA = registerHiddenItem("bola", new BolaItem(new Item.Settings()));
+        CATATHEIONE = registerHiddenItem("catatheione", new Item(new Item.Settings()));
+        ASTRAL_ESSENCE = registerHiddenItem("astral_essence", new Item(new Item.Settings()));
 
         // Armor
         WANDERERS_HELMET = registerHiddenItem("wanderers_helmet",
@@ -118,7 +138,7 @@ public class ModItems {
     }
 
     private static HalberdItem registerHalberd(String name, ToolMaterial material, Item.Settings settings) {
-        return registerItem(name,new HalberdItem(material, 5, -3f, settings));
+        return registerItem(name, new HalberdItem(material, 1f, 5, -3f, settings));
     }
 
     private static RapierItem registerRapier(String name, ToolMaterial material, Item.Settings settings) {

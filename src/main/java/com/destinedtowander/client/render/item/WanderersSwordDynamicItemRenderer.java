@@ -1,7 +1,6 @@
 package com.destinedtowander.client.render.item;
 
 import com.destinedtowander.ThothsEncyclopedia;
-import com.destinedtowander.common.items.HalberdItem;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.render.DiffuseLighting;
@@ -11,7 +10,6 @@ import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.util.ModelIdentifier;
 import net.minecraft.client.util.math.MatrixStack;
 import net.minecraft.item.ItemStack;
-import net.minecraft.item.ToolMaterials;
 import net.minecraft.util.Pair;
 import org.jetbrains.annotations.NotNull;
 
