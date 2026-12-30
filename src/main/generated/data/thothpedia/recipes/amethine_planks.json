@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "building",
+  "group": "planks",
+  "ingredients": [
+    {
+      "tag": "thothpedia:amethine_logs"
+    }
+  ],
+  "result": {
+    "count": 4,
+    "item": "thothpedia:amethine_planks"
+  }
+}
