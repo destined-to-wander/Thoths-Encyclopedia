@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.At;
 @Mixin({EndermanEntity.PickUpBlockGoal.class, EndermanEntity.PlaceBlockGoal.class})
 public class EndermanBlockGoalMixin {
     @Final
-    @Shadow(remap = false)
+    @Shadow()
     private EndermanEntity enderman;
 
     @WrapOperation(method = "canStart", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/GameRules;getBoolean(Lnet/minecraft/world/GameRules$Key;)Z"))
