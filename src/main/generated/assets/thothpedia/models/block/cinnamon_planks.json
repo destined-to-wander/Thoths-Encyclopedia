@@ -1,6 +1,0 @@
-{
-  "parent": "minecraft:block/cube_all",
-  "textures": {
-    "all": "thothpedia:block/cinnamon_planks"
-  }
-}
