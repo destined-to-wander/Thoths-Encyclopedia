@@ -134,7 +134,7 @@ public abstract class PlayerEntityMixin extends LivingEntity {
     }
 
     @WrapOperation(method = "attack", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/Entity;damage(Lnet/minecraft/entity/damage/DamageSource;F)Z"))
-    private boolean thothpedia$inflictRend(Entity target, DamageSource source, float amount, Operation<Boolean> original, @Local(name = "bl") boolean bl) {
+    private boolean thothpedia$inflictRend(Entity target, DamageSource source, float amount, Operation<Boolean> original, @Local(ordinal = 0) boolean bl) {
         PlayerEntity player = ((PlayerEntity)(Object)this);
         ItemStack itemStack = player.getStackInHand(Hand.MAIN_HAND);
 
