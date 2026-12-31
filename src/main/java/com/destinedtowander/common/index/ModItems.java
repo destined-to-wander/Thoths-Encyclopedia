@@ -71,6 +71,8 @@ public class ModItems {
     public static final Item FROSTBARK_SIGN;
     public static final Item AMETHINE_HANGING_SIGN;
     public static final Item AMETHINE_SIGN;
+    public static final Item LEMON_HANGING_SIGN;
+    public static final Item LEMON_SIGN;
 
     static {
         // Weapons
@@ -102,12 +104,20 @@ public class ModItems {
         AMETHINE_SIGN = registerItem("amethine_sign",
             new SignItem(new Item.Settings().maxCount(16),ModBlocks.AMETHINE_SIGN,ModBlocks.AMETHINE_WALL_SIGN)
         );
+        LEMON_HANGING_SIGN = registerItem("lemon_hanging_sign",
+            new HangingSignItem(ModBlocks.LEMON_HANGING_SIGN,ModBlocks.LEMON_WALL_HANGING_SIGN, new Item.Settings().maxCount(16))
+        );
+        LEMON_SIGN = registerItem("lemon_sign",
+            new SignItem(new Item.Settings().maxCount(16),ModBlocks.LEMON_SIGN,ModBlocks.LEMON_WALL_SIGN)
+        );
 
         // Misc
         KNAPSACK = registerItem("knapsack", new KnapsackItem(new Item.Settings().maxCount(1)));
         QUIVER = registerItem("quiver", new TrinketItem(new Item.Settings().maxCount(1)));
         CRAFTING_EXPANDER = registerItem("crafting_expander", new SlotDisablerItem(new Item.Settings().maxCount(1),0,5));
         SCARF = registerItem("scarf", new ScarfItem(new Item.Settings().maxCount(1)));
+
+        BOLA = registerItem("bola", new BolaItem(new Item.Settings()));
 
         // Hidden stuff
         ABERRATED_SHRIEKER = registerHiddenItem("aberrated_shrieker", new AlternateBlockItem(Blocks.SCULK_SHRIEKER, new Item.Settings()));

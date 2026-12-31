@@ -1,8 +1,0 @@
-{
-  "parent": "minecraft:block/slab_top",
-  "textures": {
-    "bottom": "thothpedia:block/cinnamon_planks",
-    "side": "thothpedia:block/cinnamon_planks",
-    "top": "thothpedia:block/cinnamon_planks"
-  }
-}

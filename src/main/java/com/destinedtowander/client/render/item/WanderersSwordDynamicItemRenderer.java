@@ -19,10 +19,10 @@ import java.util.List;
 public class WanderersSwordDynamicItemRenderer implements BuiltinItemRendererRegistry.DynamicItemRenderer {
     public static final List<ModelIdentifier> MODELS_TO_REGISTER = new ArrayList<>();
 
-    public static final Pair<ModelIdentifier, ModelIdentifier> DEFAULT_MODEL_IDENTIFIER = registerVariantModelPair("wanderers");
+    public static final Pair<ModelIdentifier, ModelIdentifier> DEFAULT_MODEL_IDENTIFIER = registerVariantModelPair();
 
-    private static @NotNull Pair<ModelIdentifier, ModelIdentifier> registerVariantModelPair(String name) {
-        String s = name + "_" + "sword";
+    private static @NotNull Pair<ModelIdentifier, ModelIdentifier> registerVariantModelPair() {
+        String s = "wanderers_sword";
 
         ModelIdentifier inventoryModelIdentifier = new ModelIdentifier(ThothsEncyclopedia.id(s + "_inventory"), "inventory");
         ModelIdentifier inHandModelIdentifier = new ModelIdentifier(ThothsEncyclopedia.id(s + "_in_hand"), "inventory");

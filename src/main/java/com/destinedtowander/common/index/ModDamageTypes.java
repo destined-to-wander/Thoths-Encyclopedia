@@ -1,10 +1,12 @@
 package com.destinedtowander.common.index;
 
-import net.minecraft.entity.damage.*;
+import net.minecraft.entity.damage.DamageEffects;
+import net.minecraft.entity.damage.DamageScaling;
+import net.minecraft.entity.damage.DamageType;
+import net.minecraft.entity.damage.DeathMessageType;
 import net.minecraft.registry.Registerable;
 import net.minecraft.registry.RegistryKey;
 import net.minecraft.registry.RegistryKeys;
-import net.minecraft.world.World;
 
 import static com.destinedtowander.ThothsEncyclopedia.id;
 

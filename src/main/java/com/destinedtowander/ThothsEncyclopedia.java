@@ -36,6 +36,12 @@ public class ThothsEncyclopedia implements ModInitializer {
 		ModEffects.register();
 		ModEnchantments.register();
 		ModBlocks.register();
+
+		ModBlocks.logBlockStates(ModBlocks.LEMON_SAPLING, "Lemon Sapling");
+		ModBlocks.logBlockStates(ModBlocks.FROSTBARK_SAPLING, "Frostbark Sapling");
+		ModBlocks.logBlockStates(ModBlocks.CINNAMON_SAPLING, "Cinnamon Sapling");
+		ModBlocks.logBlockStates(ModBlocks.AMETHINE_SAPLING, "Amethine Sapling");
+
 		ModBlockEntities.register();
 		ModItems.register();
 		ModItemGroup.register();

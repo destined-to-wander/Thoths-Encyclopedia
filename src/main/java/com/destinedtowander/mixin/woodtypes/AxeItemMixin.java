@@ -25,6 +25,10 @@ public class AxeItemMixin {
         .put(ModBlocks.CINNAMON_LOG, ModBlocks.STRIPPED_CINNAMON_LOG)
         .put(ModBlocks.FROSTBARK_WOOD, ModBlocks.STRIPPED_FROSTBARK_WOOD)
         .put(ModBlocks.FROSTBARK_LOG, ModBlocks.STRIPPED_FROSTBARK_LOG)
+        .put(ModBlocks.AMETHINE_DENDRITE, ModBlocks.STRIPPED_AMETHINE_DENDRITE)
+        .put(ModBlocks.AMETHINE_GEODE, ModBlocks.STRIPPED_AMETHINE_GEODE)
+        .put(ModBlocks.LEMON_WOOD, ModBlocks.STRIPPED_LEMON_WOOD)
+        .put(ModBlocks.LEMON_LOG, ModBlocks.STRIPPED_LEMON_LOG)
         .build();
 
     @ModifyReturnValue(method = "getStrippedState", at = @At("TAIL"))

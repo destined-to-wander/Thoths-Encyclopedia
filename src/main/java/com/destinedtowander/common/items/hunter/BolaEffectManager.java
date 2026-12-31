@@ -28,6 +28,7 @@ import static com.destinedtowander.ThothsEncyclopedia.id;
 
 public class BolaEffectManager {
     public static final String BOLA_KEY = "Bola";
+    public static final String WEIGHT_ID_KEY = "Id";
     public static final String WEIGHTS_KEY = "WeightEffects";
     private static final Map<Identifier, Function<NbtCompound, IBolaEffect>> EFFECTS = new HashMap<>();
 

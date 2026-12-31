@@ -15,6 +15,7 @@ import net.minecraft.stat.Stats;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
 import net.minecraft.util.Hand;
+import net.minecraft.util.Identifier;
 import net.minecraft.util.TypedActionResult;
 import net.minecraft.world.World;
 import org.jetbrains.annotations.Nullable;
@@ -54,7 +55,8 @@ public class BolaItem extends Item {
             for (int i = 0; i < nbtList.size(); ++i) {
                 NbtCompound weight = nbtList.getCompound(i);
 
-                tooltip.add(Text.translatable("item.thothpedia.bola.effect." + weight.getString("Name")).formatted(Formatting.GRAY));
+                Identifier effectId = Identifier.tryParse(weight.getString(BolaEffectManager.WEIGHT_ID_KEY));
+                if (effectId != null) tooltip.add(Text.translatable(effectId.toTranslationKey("bola.")).formatted(Formatting.GRAY));
             }
         }
 

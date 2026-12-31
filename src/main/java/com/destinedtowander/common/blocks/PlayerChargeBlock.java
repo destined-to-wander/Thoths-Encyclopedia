@@ -27,12 +27,13 @@ import org.jetbrains.annotations.Nullable;
 public class PlayerChargeBlock extends Block {
     public static final BooleanProperty UNSTABLE = Properties.UNSTABLE;
 
-    public PlayerChargeBlock(AbstractBlock.Settings settings) {
+    public PlayerChargeBlock(Settings settings) {
         super(settings);
         this.setDefaultState(this.getDefaultState().with(UNSTABLE, false));
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void onBlockAdded(BlockState state, World world, BlockPos pos, BlockState oldState, boolean notify) {
         if (!oldState.isOf(state.getBlock())) {
             if (world.isReceivingRedstonePower(pos)) {
@@ -43,6 +44,7 @@ public class PlayerChargeBlock extends Block {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void neighborUpdate(BlockState state, World world, BlockPos pos, Block sourceBlock, BlockPos sourcePos, boolean notify) {
         if (world.isReceivingRedstonePower(pos)) {
             primeTnt(world, pos);
@@ -81,6 +83,7 @@ public class PlayerChargeBlock extends Block {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public ActionResult onUse(BlockState state, World world, BlockPos pos, PlayerEntity player, Hand hand, BlockHitResult hit) {
         ItemStack itemStack = player.getStackInHand(hand);
         if (!itemStack.isOf(Items.FLINT_AND_STEEL) && !itemStack.isOf(Items.FIRE_CHARGE)) {
@@ -103,6 +106,7 @@ public class PlayerChargeBlock extends Block {
     }
 
     @Override
+    @SuppressWarnings("deprecation")
     public void onProjectileHit(World world, BlockState state, BlockHitResult hit, ProjectileEntity projectile) {
         if (!world.isClient) {
             BlockPos blockPos = hit.getBlockPos();

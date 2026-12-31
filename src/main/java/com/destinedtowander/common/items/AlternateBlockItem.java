@@ -1,6 +1,5 @@
 package com.destinedtowander.common.items;
 
-import com.destinedtowander.common.infrastructure.IAberratedSculkShrieker;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.BlockItem;
@@ -9,10 +8,13 @@ import net.minecraft.item.ItemPlacementContext;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
+import java.util.function.BiFunction;
 
 public class AlternateBlockItem extends BlockItem {
-    public AlternateBlockItem(Block block, Settings settings) {
+    protected final BiFunction<BlockState, ItemPlacementContext, BlockState> altBlockState;
+    public AlternateBlockItem(Block block, BiFunction<BlockState, ItemPlacementContext, BlockState> altState, Settings settings) {
         super(block, settings);
+        altBlockState = altState;
     }
 
     @Override
@@ -22,8 +24,7 @@ public class AlternateBlockItem extends BlockItem {
 
     @Override
     protected @Nullable BlockState getPlacementState(ItemPlacementContext context) {
-        BlockState state = super.getPlacementState(context);
-        if (state != null) return state.with(IAberratedSculkShrieker.ABERRATED, true);
-        return null;
+        BlockState original = super.getPlacementState(context);
+        return altBlockState.apply(original, context);
     }
 }

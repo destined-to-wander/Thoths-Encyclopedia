@@ -2,8 +2,6 @@ package com.destinedtowander.mixin.wanderer;
 
 import com.destinedtowander.common.cca.WanderersComponent;
 import com.destinedtowander.common.index.ModItems;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.feature.FeatureRenderer;
 import net.minecraft.client.render.entity.feature.FeatureRendererContext;

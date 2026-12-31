@@ -51,6 +51,12 @@ public class ModRecipeGen extends FabricRecipeProvider {
         offerHangingSignRecipe(consumer, ModBlocks.FROSTBARK_HANGING_SIGN, ModBlocks.STRIPPED_FROSTBARK_LOG);
 
         offerPlanksRecipe(consumer, ModBlocks.FROSTBARK_PLANKS, ModTags.ModItemTags.FROSTBARK_LOGS, 4);
+
+        offerQuadBarkBlockRecipe(consumer, ModBlocks.AMETHINE_GEODE, ModBlocks.AMETHINE_DENDRITE);
+        offerQuadBarkBlockRecipe(consumer, ModBlocks.STRIPPED_AMETHINE_GEODE, ModBlocks.STRIPPED_AMETHINE_DENDRITE);
+        offerHangingSignRecipe(consumer, ModBlocks.AMETHINE_HANGING_SIGN, ModBlocks.STRIPPED_AMETHINE_DENDRITE);
+
+        offerPlanksRecipe(consumer, ModBlocks.AMETHINE_PLANKS, ModTags.ModItemTags.AMETHINE_LOGS, 4);
     }
 
     public static void offerQuadBarkBlockRecipe(Consumer<RecipeJsonProvider> exporter, ItemConvertible output, ItemConvertible input) {

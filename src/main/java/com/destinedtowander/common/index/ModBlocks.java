@@ -76,17 +76,11 @@ public class ModBlocks {
     public static final Block CINNAMON_BUTTON = registerBlock("cinnamon_button", createWoodenButtonBlock(ModBlockSetTypes.CINNAMON));
     public static final Block CINNAMON_SAPLING = registerBlock("cinnamon_sapling",
         new SaplingBlock(
-            new CinnamonSaplingGenerator(),
-            AbstractBlock.Settings.create()
-                .mapColor(MapColor.DARK_GREEN)
-                .noCollision()
-                .ticksRandomly()
-                .breakInstantly()
-                .sounds(BlockSoundGroup.GRASS)
-                .pistonBehavior(PistonBehavior.DESTROY)
+            ModSaplingGenerators.CinnamonSaplingGenerator,
+            FabricBlockSettings.copyOf(JUNGLE_SAPLING)
         )
     );
-    public static final Block CINNAMON_LEAVES = registerBlock("cinnamon_leaves", createLeavesBlock(BlockSoundGroup.GRASS));
+    public static final Block CINNAMON_LEAVES = registerBlock("cinnamon_leaves", new LeavesBlock(FabricBlockSettings.copyOf(ACACIA_LEAVES)));
 
     public static final Block CINNAMON_SIGN = registerNoItemBlock("cinnamon_sign",
         new SignBlock(FabricBlockSettings.copyOf(JUNGLE_SIGN).mapColor(CINNAMON_LOG.getDefaultMapColor()), ModWoodTypes.CINNAMON)
@@ -163,23 +157,17 @@ public class ModBlocks {
     public static final Block LEMON_BUTTON = registerBlock("lemon_button", createWoodenButtonBlock(ModBlockSetTypes.LEMON));
     public static final Block LEMON_SAPLING = registerBlock("lemon_sapling",
         new SaplingBlock(
-            new CinnamonSaplingGenerator(),
-            AbstractBlock.Settings.create()
-                .mapColor(MapColor.DARK_GREEN)
-                .noCollision()
-                .ticksRandomly()
-                .breakInstantly()
-                .sounds(BlockSoundGroup.GRASS)
-                .pistonBehavior(PistonBehavior.DESTROY)
+            ModSaplingGenerators.LemonSaplingGenerator,
+            FabricBlockSettings.copyOf(Blocks.ACACIA_SAPLING)
         )
     );
-    public static final Block LEMON_LEAVES = registerBlock("lemon_leaves", createLeavesBlock(BlockSoundGroup.GRASS));
+    public static final Block LEMON_LEAVES = registerBlock("lemon_leaves", new LeavesBlock(FabricBlockSettings.copyOf(ACACIA_LEAVES)));
 
     public static final Block LEMON_SIGN = registerNoItemBlock("lemon_sign",
-        new SignBlock(FabricBlockSettings.copyOf(WARPED_SIGN).mapColor(LEMON_LOG.getDefaultMapColor()), ModWoodTypes.LEMON)
+        new SignBlock(FabricBlockSettings.copyOf(JUNGLE_SIGN).mapColor(LEMON_LOG.getDefaultMapColor()), ModWoodTypes.LEMON)
     );
     public static final Block LEMON_WALL_SIGN = registerNoItemBlock("lemon_wall_sign",
-        new WallSignBlock(FabricBlockSettings.copyOf(WARPED_WALL_SIGN).mapColor(LEMON_LOG.getDefaultMapColor()).dropsLike(LEMON_SIGN), ModWoodTypes.LEMON)
+        new WallSignBlock(FabricBlockSettings.copyOf(JUNGLE_WALL_SIGN).mapColor(LEMON_LOG.getDefaultMapColor()).dropsLike(LEMON_SIGN), ModWoodTypes.LEMON)
     );
     public static final Block LEMON_HANGING_SIGN = registerNoItemBlock("lemon_hanging_sign",
         new HangingSignBlock(
@@ -249,14 +237,9 @@ public class ModBlocks {
     public static final Block AMETHINE_BUTTON = registerBlock("amethine_button", createCrystalWoodButtonBlock(ModBlockSetTypes.AMETHINE));
     public static final Block AMETHINE_SAPLING = registerBlock("amethine_sapling",
         new SaplingBlock(
-            new CinnamonSaplingGenerator(),
-            AbstractBlock.Settings.create()
-                .mapColor(MapColor.PURPLE)
-                .noCollision()
-                .ticksRandomly()
-                .breakInstantly()
+            ModSaplingGenerators.AmethineSaplingGenerator,
+            FabricBlockSettings.copyOf(CHERRY_SAPLING).mapColor(MapColor.PURPLE)
                 .sounds(BlockSoundGroup.AMETHYST_BLOCK)
-                .pistonBehavior(PistonBehavior.DESTROY)
         )
     );
     public static final Block AMETHINE_LEAVES = registerBlock("amethine_leaves", createLeavesBlock(BlockSoundGroup.GRASS));
@@ -336,17 +319,11 @@ public class ModBlocks {
     public static final Block FROSTBARK_BUTTON = registerBlock("frostbark_button", createWoodenButtonBlock(ModBlockSetTypes.FROSTBARK));
     public static final Block FROSTBARK_SAPLING = registerBlock("frostbark_sapling",
         new SaplingBlock(
-            new CinnamonSaplingGenerator(),
-            AbstractBlock.Settings.create()
-                .mapColor(MapColor.DARK_GREEN)
-                .noCollision()
-                .ticksRandomly()
-                .breakInstantly()
-                .sounds(BlockSoundGroup.GRASS)
-                .pistonBehavior(PistonBehavior.DESTROY)
+            ModSaplingGenerators.FrostbarkSaplingGenerator,
+            FabricBlockSettings.copyOf(CHERRY_SAPLING).mapColor(MapColor.WHITE)
         )
     );
-    public static final Block FROSTBARK_LEAVES = registerBlock("frostbark_leaves", createLeavesBlock(BlockSoundGroup.GRASS));
+    public static final Block FROSTBARK_LEAVES = registerBlock("frostbark_leaves", new LeavesBlock(FabricBlockSettings.copyOf(ACACIA_LEAVES).sounds(BlockSoundGroup.SNOW)));
 
     public static final Block FROSTBARK_SIGN = registerNoItemBlock("frostbark_sign",
         new SignBlock(FabricBlockSettings.copyOf(WARPED_SIGN).mapColor(FROSTBARK_LOG.getDefaultMapColor()), ModWoodTypes.FROSTBARK)
@@ -385,6 +362,31 @@ public class ModBlocks {
     public static final Block SCULK_CHARGED_AMALGAM = registerHiddenBlock("sculk_charged_amalgam",
         new SculkChargedAmalgamBlock(FabricBlockSettings.copyOf(Blocks.RAW_IRON_BLOCK))
     );
+
+    public static void logBlockStates(Block block, String name) {
+        ThothsEncyclopedia.LOGGER.info("Checking block: {}", name);
+        ThothsEncyclopedia.LOGGER.info("Air ID: {}",
+            Block.STATE_IDS.getRawId(Blocks.AIR.getDefaultState()));
+
+        ThothsEncyclopedia.LOGGER.info("Oak Sapling ID: {}",
+            Block.STATE_IDS.getRawId(Blocks.OAK_SAPLING.getDefaultState()));
+
+        ThothsEncyclopedia.LOGGER.info("Cinnamon Log ID: {}",
+            Block.STATE_IDS.getRawId(ModBlocks.CINNAMON_LOG.getDefaultState()));
+
+        for (BlockState state : block.getStateManager().getStates()) {
+            int rawId = Block.STATE_IDS.getRawId(state);
+            BlockState resolved = Block.STATE_IDS.get(rawId);
+
+            ThothsEncyclopedia.LOGGER.info(
+                "State: {} | ID: {} | Resolved: {} | Same instance: {}",
+                state,
+                rawId,
+                resolved,
+                state == resolved
+            );
+        }
+    }
 
     private static <T extends Block> T registerBlock(String name, T block){
         Item blockItem = new BlockItem(block, new Item.Settings());

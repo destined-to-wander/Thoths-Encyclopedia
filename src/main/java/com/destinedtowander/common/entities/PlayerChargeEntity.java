@@ -1,7 +1,6 @@
 package com.destinedtowander.common.entities;
 
 import com.destinedtowander.common.index.ModEntities;
-import net.minecraft.entity.Entity;
 import net.minecraft.entity.EntityType;
 import net.minecraft.entity.LivingEntity;
 import net.minecraft.entity.TntEntity;
