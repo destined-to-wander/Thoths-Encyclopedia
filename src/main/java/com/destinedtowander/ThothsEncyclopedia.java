@@ -6,15 +6,8 @@ import com.destinedtowander.common.index.*;
 import com.destinedtowander.common.items.hunter.BolaEffectManager;
 import net.fabricmc.api.ModInitializer;
 
-import net.fabricmc.fabric.api.biome.v1.BiomeModification;
-import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
-import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.minecraft.block.PowderSnowBlock;
 import net.minecraft.recipe.book.RecipeBookCategory;
 import net.minecraft.util.Identifier;
-import net.minecraft.world.biome.Biome;
-import net.minecraft.world.biome.BiomeKeys;
-import net.minecraft.world.gen.feature.Feature;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -39,6 +32,12 @@ public class ThothsEncyclopedia implements ModInitializer {
 		ModEffects.register();
 		ModEnchantments.register();
 		ModBlocks.register();
+
+		ModBlocks.logBlockStates(ModBlocks.LEMON_SAPLING, "Lemon Sapling");
+		ModBlocks.logBlockStates(ModBlocks.FROSTBARK_SAPLING, "Frostbark Sapling");
+		ModBlocks.logBlockStates(ModBlocks.CINNAMON_SAPLING, "Cinnamon Sapling");
+		ModBlocks.logBlockStates(ModBlocks.AMETHINE_SAPLING, "Amethine Sapling");
+
 		ModBlockEntities.register();
 		ModItems.register();
 		ModItemGroup.register();

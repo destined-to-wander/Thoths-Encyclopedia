@@ -10,11 +10,13 @@ import com.destinedtowander.client.render.entity.models.BolaEntityModel;
 import com.destinedtowander.client.render.item.HalberdDynamicItemRenderer;
 import com.destinedtowander.client.render.item.WanderersSwordDynamicItemRenderer;
 import com.destinedtowander.common.cca.WanderersComponent;
+import com.destinedtowander.common.index.ModBlocks;
 import com.destinedtowander.common.index.ModEntities;
 import com.destinedtowander.common.index.ModItems;
 import com.destinedtowander.common.index.ModScreens;
 import dev.emi.trinkets.api.client.TrinketRendererRegistry;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BuiltinItemRendererRegistry;
@@ -22,6 +24,7 @@ import net.fabricmc.fabric.api.client.rendering.v1.ColorProviderRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.item.ModelPredicateProviderRegistry;
+import net.minecraft.client.render.RenderLayer;
 import net.minecraft.client.render.entity.model.EntityModelLayer;
 import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.DyeableItem;
@@ -57,6 +60,48 @@ public class ThothsEncyclopediaClient implements ClientModInitializer {
             PlayerChargeEntityRenderer::new
         );
         EntityRendererRegistry.register(ModEntities.BOLA, BolaEntityRenderer::new);
+
+        //Saplings
+        BlockRenderLayerMap.INSTANCE.putBlock(
+            ModBlocks.CINNAMON_LEAVES,
+            RenderLayer.getCutout()
+        );
+
+        BlockRenderLayerMap.INSTANCE.putBlock(
+            ModBlocks.FROSTBARK_LEAVES,
+            RenderLayer.getCutout()
+        );
+
+        BlockRenderLayerMap.INSTANCE.putBlock(
+            ModBlocks.AMETHINE_LEAVES,
+            RenderLayer.getCutout()
+        );
+
+        BlockRenderLayerMap.INSTANCE.putBlock(
+            ModBlocks.LEMON_LEAVES,
+            RenderLayer.getCutout()
+        );
+
+        //Saplings
+        BlockRenderLayerMap.INSTANCE.putBlock(
+            ModBlocks.CINNAMON_SAPLING,
+            RenderLayer.getCutout()
+        );
+
+        BlockRenderLayerMap.INSTANCE.putBlock(
+            ModBlocks.FROSTBARK_SAPLING,
+            RenderLayer.getCutout()
+        );
+
+        BlockRenderLayerMap.INSTANCE.putBlock(
+            ModBlocks.AMETHINE_SAPLING,
+            RenderLayer.getCutout()
+        );
+
+        BlockRenderLayerMap.INSTANCE.putBlock(
+            ModBlocks.LEMON_SAPLING,
+            RenderLayer.getCutout()
+        );
 
         // Wanderer sword predicates
         ModelPredicateProviderRegistry.register(ModItems.WANDERERS_SWORD, id("blocking"),

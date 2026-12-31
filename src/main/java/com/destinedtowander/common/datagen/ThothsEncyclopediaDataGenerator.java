@@ -1,6 +1,7 @@
 package com.destinedtowander.common.datagen;
 
 import com.destinedtowander.common.index.ModDamageTypes;
+import com.destinedtowander.common.index.ModFeatures;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import net.minecraft.registry.RegistryBuilder;
@@ -22,6 +23,8 @@ public class ThothsEncyclopediaDataGenerator implements DataGeneratorEntrypoint 
     @Override
     public void buildRegistry(RegistryBuilder registryBuilder) {
         registryBuilder.addRegistry(RegistryKeys.DAMAGE_TYPE, ModDamageTypes::bootstrap);
+        registryBuilder.addRegistry(RegistryKeys.CONFIGURED_FEATURE, ModFeatures.ModConfiguredFeatures::bootstrap);
+        registryBuilder.addRegistry(RegistryKeys.PLACED_FEATURE, ModFeatures.ModPlacedFeatures::bootstrap);
         DataGeneratorEntrypoint.super.buildRegistry(registryBuilder);
     }
 }

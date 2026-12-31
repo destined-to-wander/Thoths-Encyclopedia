@@ -111,7 +111,77 @@ public class ModModelGen extends FabricModelProvider {
         generator.excludeFromSimpleItemModelGeneration(ModBlocks.CINNAMON_WALL_SIGN);
 
         generator.registerFlowerPotPlant(ModBlocks.CINNAMON_SAPLING, ModBlocks.POTTED_CINNAMON_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
-        
+
+        // Lemon
+        generator.registerSimpleCubeAll(ModBlocks.LEMON_PLANKS);
+        final TextureMap lemonPlanksTexture = TextureMap.all(id("block/lemon_planks"))
+            .put(TextureKey.PARTICLE,id("block/lemon_planks"));
+        generator.registerLog(ModBlocks.LEMON_LOG)
+            .log(ModBlocks.LEMON_LOG)
+            .wood(ModBlocks.LEMON_WOOD);
+        generator.registerLog(ModBlocks.STRIPPED_LEMON_LOG)
+            .log(ModBlocks.STRIPPED_LEMON_LOG)
+            .wood(ModBlocks.STRIPPED_LEMON_WOOD);
+
+        final Identifier lemonPressurePlate = Models.PRESSURE_PLATE_UP.upload(ModBlocks.LEMON_PRESSURE_PLATE, lemonPlanksTexture, generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createPressurePlateBlockState(ModBlocks.LEMON_PRESSURE_PLATE,
+            lemonPressurePlate,
+            Models.PRESSURE_PLATE_DOWN.upload(ModBlocks.LEMON_PRESSURE_PLATE, lemonPlanksTexture, generator.modelCollector)
+        ));
+        generator.registerParentedItemModel(ModBlocks.LEMON_PRESSURE_PLATE, lemonPressurePlate);
+
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createFenceBlockState(ModBlocks.LEMON_FENCE,
+            Models.FENCE_POST.upload(ModBlocks.LEMON_FENCE, lemonPlanksTexture, generator.modelCollector),
+            Models.FENCE_SIDE.upload(ModBlocks.LEMON_FENCE, lemonPlanksTexture, generator.modelCollector)
+        ));
+        generator.registerParentedItemModel(ModBlocks.LEMON_FENCE, Models.FENCE_INVENTORY.upload(ModBlocks.LEMON_FENCE, lemonPlanksTexture, generator.modelCollector));
+
+        final Identifier lemonFenceGateModel = Models.TEMPLATE_FENCE_GATE.upload(ModBlocks.LEMON_FENCE_GATE, lemonPlanksTexture, generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createFenceGateBlockState(ModBlocks.LEMON_FENCE_GATE,
+            Models.TEMPLATE_FENCE_GATE_OPEN.upload(ModBlocks.LEMON_FENCE_GATE, lemonPlanksTexture, generator.modelCollector),
+            lemonFenceGateModel,
+            Models.TEMPLATE_FENCE_GATE_WALL_OPEN.upload(ModBlocks.LEMON_FENCE_GATE, lemonPlanksTexture, generator.modelCollector),
+            Models.TEMPLATE_FENCE_GATE_WALL.upload(ModBlocks.LEMON_FENCE_GATE, lemonPlanksTexture, generator.modelCollector),
+            false
+        ));
+        generator.registerParentedItemModel(ModBlocks.LEMON_FENCE_GATE, lemonFenceGateModel);
+
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createButtonBlockState(ModBlocks.LEMON_BUTTON,
+            Models.BUTTON.upload(ModBlocks.LEMON_BUTTON, lemonPlanksTexture, generator.modelCollector),
+            Models.BUTTON_PRESSED.upload(ModBlocks.LEMON_BUTTON, lemonPlanksTexture, generator.modelCollector)
+        ));
+        generator.registerParentedItemModel(ModBlocks.LEMON_BUTTON, Models.BUTTON_INVENTORY.upload(ModBlocks.LEMON_BUTTON, lemonPlanksTexture, generator.modelCollector));
+
+        final Identifier lemonStairsModel = Models.STAIRS.upload(ModBlocks.LEMON_STAIRS, lemonPlanksTexture, generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createStairsBlockState(ModBlocks.LEMON_STAIRS,
+            Models.INNER_STAIRS.upload(ModBlocks.LEMON_STAIRS, lemonPlanksTexture, generator.modelCollector),
+            lemonStairsModel,
+            Models.OUTER_STAIRS.upload(ModBlocks.LEMON_STAIRS, lemonPlanksTexture, generator.modelCollector)
+        ));
+        generator.registerParentedItemModel(ModBlocks.LEMON_STAIRS, lemonStairsModel);
+
+        final Identifier lemonSlabModel = Models.SLAB.upload(ModBlocks.LEMON_SLAB, lemonPlanksTexture, generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createSlabBlockState(ModBlocks.LEMON_SLAB,
+            lemonSlabModel,
+            Models.SLAB_TOP.upload(ModBlocks.LEMON_SLAB, lemonPlanksTexture, generator.modelCollector),
+            id("block/lemon_planks")
+        ));
+        generator.registerParentedItemModel(ModBlocks.LEMON_SLAB, lemonSlabModel);
+
+        generator.registerDoor(ModBlocks.LEMON_DOOR);
+        generator.registerOrientableTrapdoor(ModBlocks.LEMON_TRAPDOOR);
+        generator.registerSingleton(ModBlocks.LEMON_LEAVES, TexturedModel.LEAVES);
+
+        generator.registerHangingSign(ModBlocks.STRIPPED_LEMON_LOG, ModBlocks.LEMON_HANGING_SIGN, ModBlocks.LEMON_WALL_HANGING_SIGN);
+
+        Identifier lemonSignModel = Models.PARTICLE.upload(ModBlocks.LEMON_SIGN, TextureMap.particle(ModBlocks.LEMON_PLANKS), generator.modelCollector);
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(ModBlocks.LEMON_SIGN, lemonSignModel));
+        generator.blockStateCollector.accept(BlockStateModelGenerator.createSingletonBlockState(ModBlocks.LEMON_WALL_SIGN, lemonSignModel));
+        generator.registerItemModel(ModBlocks.LEMON_SIGN.asItem());
+        generator.excludeFromSimpleItemModelGeneration(ModBlocks.LEMON_WALL_SIGN);
+
+        generator.registerFlowerPotPlant(ModBlocks.LEMON_SAPLING, ModBlocks.POTTED_LEMON_SAPLING, BlockStateModelGenerator.TintType.NOT_TINTED);
+
         // Frostbark
         generator.registerSimpleCubeAll(ModBlocks.FROSTBARK_PLANKS);
         final TextureMap frostbarkPlanksTexture = TextureMap.all(id("block/frostbark_planks"))
