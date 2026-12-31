@@ -163,13 +163,15 @@ dependencies {
 	//*/
 
 	//*/
-	/*
 	modCompileOnly files('libs/anima-archives.jar')
 	modCompileOnly files('libs/dominium.jar')
-	//*/
 	/*/
 	modImplementation files('libs/anima-archives.jar')
 	modImplementation files('libs/dominium.jar')
+	//*/
+
+	//*/
+	modImplementation "maven.modrinth:vanish:1.5.5+1.20.1"
 	//*/
 
 	/*/
@@ -240,14 +242,6 @@ tasks.processResources {
 	filesMatching("fabric.mod.json") {
 		expand([
 				fabric_api_version: "0.92.0+1.20.1" // Replace with your Fabric API version
-		])
-	}
-}
-
-tasks.processResources {
-	filesMatching("fabric.mod.json") {
-		expand([
-				fabric_api_version: project.properties['fabric_api_version']
 		])
 	}
 }
