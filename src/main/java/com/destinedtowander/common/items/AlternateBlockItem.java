@@ -1,6 +1,6 @@
 package com.destinedtowander.common.items;
 
-import com.destinedtowander.common.Infrastructure.IAberratedSculkShrieker;
+import com.destinedtowander.common.infrastructure.IAberratedSculkShrieker;
 import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.item.BlockItem;

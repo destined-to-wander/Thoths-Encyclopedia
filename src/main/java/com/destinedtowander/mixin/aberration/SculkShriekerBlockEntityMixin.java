@@ -1,6 +1,6 @@
-package com.destinedtowander.mixin.godfall;
+package com.destinedtowander.mixin.aberration;
 
-import com.destinedtowander.common.Infrastructure.IAberratedSculkShrieker;
+import com.destinedtowander.common.infrastructure.IAberratedSculkShrieker;
 import com.destinedtowander.common.index.ModEffects;
 import com.destinedtowander.common.index.ModItems;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
@@ -8,7 +8,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.luxintrus.befoul.common.block.BefoulCandleBlock;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import net.minecraft.block.Block;
 import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.EndPortalFrameBlock;
@@ -23,21 +22,21 @@ import net.minecraft.entity.player.PlayerEntity;
 import net.minecraft.item.ItemStack;
 import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ServerWorld;
-import net.minecraft.sound.SoundCategory;
 import net.minecraft.sound.SoundEvent;
 import net.minecraft.sound.SoundEvents;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.util.math.Box;
-import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.Vec3d;
-import net.minecraft.world.dimension.DimensionType;
 import net.minecraft.world.dimension.DimensionTypes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.List;
+import java.security.Provider;
 import java.util.Optional;
+import java.util.function.Supplier;
 
 @Mixin(SculkShriekerBlockEntity.class)
 public abstract class SculkShriekerBlockEntityMixin extends BlockEntity {
@@ -60,6 +59,11 @@ public abstract class SculkShriekerBlockEntityMixin extends BlockEntity {
         return soundEvent;
     }
 
+    @Inject(method = "shriek(Lnet/minecraft/server/world/ServerWorld;Lnet/minecraft/server/network/ServerPlayerEntity;)V", at = @At(value = "INVOKE", target = "Lnet/minecraft/block/entity/SculkShriekerBlockEntity;shriek(Lnet/minecraft/server/world/ServerWorld;Lnet/minecraft/entity/Entity;)V"))
+    private void thothpedia$aberratePlayerWhenSteppingOn(ServerWorld world, ServerPlayerEntity player, CallbackInfo ci) {
+        if (getCachedState().get(IAberratedSculkShrieker.ABERRATED)) player.addStatusEffect(new StatusEffectInstance(ModEffects.ABERRATION, 20 * 60 * 30, 0, true, true));
+    }
+
     @WrapOperation(method = "warn", at = @At(value = "INVOKE", target = "Lnet/minecraft/entity/mob/WardenEntity;addDarknessToClosePlayers(Lnet/minecraft/server/world/ServerWorld;Lnet/minecraft/util/math/Vec3d;Lnet/minecraft/entity/Entity;I)V"))
     private void thothpedia$inflictAberratedOnNearbyEntities(ServerWorld world, Vec3d pos, Entity entity, int range, Operation<Void> original) {
         if (!getCachedState().get(IAberratedSculkShrieker.ABERRATED)) {
@@ -67,9 +71,9 @@ public abstract class SculkShriekerBlockEntityMixin extends BlockEntity {
             return;
         }
 
-        StatusEffectInstance statusEffectInstance = new StatusEffectInstance(ModEffects.ABERRATION, 20 * 30, 0, true, true);
+        Supplier<StatusEffectInstance> aberrated = () -> new StatusEffectInstance(ModEffects.ABERRATION, 20 * 30, 0, true, true);
 
-        StatusEffectUtil.addEffectToPlayersWithinDistance(world, entity, pos, range, statusEffectInstance, 200);
+        StatusEffectUtil.addEffectToPlayersWithinDistance(world, entity, pos, range, aberrated.get(), 20 * 30);
 
         for (LivingEntity target : world.getEntitiesByClass(
             LivingEntity.class,
@@ -78,7 +82,7 @@ public abstract class SculkShriekerBlockEntityMixin extends BlockEntity {
                 && !(livingEntity instanceof PlayerEntity)
                 && pos.isInRange(livingEntity.getPos(), range)
         )) {
-            target.addStatusEffect(statusEffectInstance);
+            target.addStatusEffect(aberrated.get());
         }
 
         for (ItemEntity target : world.getEntitiesByClass(

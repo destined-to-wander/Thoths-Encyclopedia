@@ -17,7 +17,7 @@ public class AdornMixinPlugin implements IMixinConfigPlugin {
         () -> FabricLoader.getInstance().isModLoaded("farmersdelight") && FabricLoader.getInstance().isModLoaded("simple_copper_pipes"),
         "com.destinedtowander.mixin.inventory.ModSupportManagerMixin",
         () -> FabricLoader.getInstance().isModLoaded("coffins"),
-        "com.destinedtowander.mixin.godfall.SculkShriekerBlockEntityMixin",
+        "com.destinedtowander.mixin.aberration.SculkShriekerBlockEntityMixin",
         () -> FabricLoader.getInstance().isModLoaded("befoul"),
         "com.destinedtowander.mixin.befoul.BlotEntityClassMixin",
         () -> FabricLoader.getInstance().isModLoaded("befoul"),

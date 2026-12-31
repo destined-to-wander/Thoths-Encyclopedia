@@ -1,4 +1,4 @@
-package com.destinedtowander.mixin.aberration;
+package com.destinedtowander.mixin.aberration.gamerules;
 
 import com.destinedtowander.common.index.ModEffects;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;

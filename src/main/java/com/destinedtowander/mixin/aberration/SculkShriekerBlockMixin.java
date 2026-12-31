@@ -1,6 +1,6 @@
-package com.destinedtowander.mixin.godfall;
+package com.destinedtowander.mixin.aberration;
 
-import com.destinedtowander.common.Infrastructure.IAberratedSculkShrieker;
+import com.destinedtowander.common.infrastructure.IAberratedSculkShrieker;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.block.Block;

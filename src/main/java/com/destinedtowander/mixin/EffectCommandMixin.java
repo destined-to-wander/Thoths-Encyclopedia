@@ -1,6 +1,6 @@
 package com.destinedtowander.mixin;
 
-import com.destinedtowander.common.Infrastructure.ILivingEntityIncurable;
+import com.destinedtowander.common.infrastructure.ILivingEntityIncurable;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.entity.LivingEntity;

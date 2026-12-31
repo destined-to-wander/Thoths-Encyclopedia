@@ -1,6 +1,6 @@
 package com.destinedtowander.mixin;
 
-import com.destinedtowander.common.Infrastructure.ILivingEntityIncurable;
+import com.destinedtowander.common.infrastructure.ILivingEntityIncurable;
 import com.destinedtowander.common.effects.IncurableEffect;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;

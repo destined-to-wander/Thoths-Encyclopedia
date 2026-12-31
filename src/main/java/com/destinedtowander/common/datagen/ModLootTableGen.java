@@ -1,7 +1,7 @@
 package com.destinedtowander.common.datagen;
 
 import com.destinedtowander.ThothsEncyclopedia;
-import com.destinedtowander.common.Infrastructure.IAberratedSculkShrieker;
+import com.destinedtowander.common.infrastructure.IAberratedSculkShrieker;
 import com.destinedtowander.common.index.ModBlocks;
 import com.destinedtowander.common.index.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;

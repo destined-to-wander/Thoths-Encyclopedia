@@ -1,4 +1,4 @@
-package com.destinedtowander.common.Infrastructure;
+package com.destinedtowander.common.infrastructure;
 
 import net.minecraft.state.property.BooleanProperty;
 
